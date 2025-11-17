@@ -1,0 +1,33 @@
+创建参考线网格
+当用户提出创建参考线网格要求时，必须调用 "create-reference-grid" 工具。
+传入参数：
+lineCount：参考线数量（水平和垂直方向），数值类型，可选，默认值为 5
+lineSpacing：参考线间隔距离 (mm)，数值类型，可选，默认值为 20
+说明：
+（1）lineCount 和 lineSpacing 若未指定，将分别使用默认值 5 和 20
+（2）该工具会在 "前视基准面" 上创建名为 "参考线网格" 的新草图，并在其中生成水平和垂直方向的参考线
+（3）创建的变量名称和上下文有冲突时注意更改
+（4）正确代码示例：
+// 创建参考线网格
+var lineCount = 20;      // 参考线数量（水平和垂直方向）
+var lineSpacing = 10;   // 参考线间隔距离(mm)
+// 创建新草图
+Sketch.createSketch('参考线网格', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 创建水平参考线
+for (var i = 0; i < lineCount; i++) {
+    var startPoint = new Point(0, i * lineSpacing, 0);
+    var endPoint = new Point((lineCount - 1) * lineSpacing, i * lineSpacing, 0);
+    Sketch.createReferenceLine(startPoint, endPoint);
+}
+
+// 创建垂直参考线
+for (var j = 0; j < lineCount; j++) {
+    var startPoint = new Point(j * lineSpacing, 0, 0);
+    var endPoint = new Point(j * lineSpacing, (lineCount - 1) * lineSpacing, 0);
+    Sketch.createReferenceLine(startPoint, endPoint);
+}
+
+// 退出草图
+Sketch.exitSketch();
+  

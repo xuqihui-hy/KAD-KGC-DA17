@@ -1,0 +1,30 @@
+孔
+当用户提出打埋头孔时，必须调用"create-countersink"工具。
+传入参数：
+solidName: 被打孔的实体名称。
+holePoint：孔中心点的坐标。
+diameter: 孔的直径。
+depth：指定孔的深度。
+angle1：埋头孔埋头角度。
+说明：
+（1）solidName必须是要被打孔的物体的名称，如之前已经创建好了一个物体
+Solid.createBox('box1',{
+positionType:0,
+positionPoint:new Point(0, 0, 0),
+length:100,
+width:100,
+height:100
+});
+则必须要把这个物体的命名（上面代码中的box1）传给solidName
+（2）完整示例代码，必须严格按照以下格式：(部分参数是预设好的，或者根据已有参数进行计算得出的)
+var Face_ = Query.getElementIdsByElementType(Query.getEntityIdByFeatureName('solidName'), ElementType.Face);
+Solid.createHoles('',{
+holeFace: Face_[0],
+holePoints: [(0,0,0)],
+holeType: 4,
+endCondition: 1,
+depth: 10,
+diameter: 5,
+angle1: 90,
+diameter1: 5*1.5,
+});

@@ -1,0 +1,164 @@
+{
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\overview_1.md": {
+        "Organization": [
+            "Soundcloud"
+        ],
+        "Component": [
+            "Alertmanager",
+            "Grafana"
+        ],
+        "Feature": [
+            "PromQL"
+        ],
+        "Exporter": [
+            "Haproxy",
+            "Statsd",
+            "Graphite"
+        ],
+        "Concept": [
+            "Metric",
+            "Job",
+            "Label"
+        ],
+        "System": [
+            "Prometheus"
+        ],
+        "Toolchain": [
+            "Go"
+        ]
+    },
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\glossary_1.md": {
+        "Concept": [
+            "Alert",
+            "Collector",
+            "Direct Instrumentation",
+            "Endpoint",
+            "Notification",
+            "Promql",
+            "Recording Rule",
+            "Remote Read Endpoint",
+            "Remote Write Endpoint",
+            "Silence",
+            "Target"
+        ],
+        "Component": [
+            "Alertmanager",
+            "Bridge",
+            "Client Library",
+            "Exporter",
+            "Promdash",
+            "Pushgateway",
+            "Remote Read Adapter",
+            "Remote Write Adapter"
+        ],
+        "Label": [
+            "Instance"
+        ],
+        "Job": [
+            "Job"
+        ],
+        "Sample": [
+            "Sample"
+        ],
+        "TimeSeries": [
+            "Time Series"
+        ],
+        "Feature": [
+            "Remote Read",
+            "Remote Write"
+        ],
+        "System": [
+            "Prometheus"
+        ]
+    },
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\first_steps_1.md": {
+        "TimeSeries": [
+            "PROMHTTP_METRIC_HANDLER_REQUESTS_TOTAL"
+        ],
+        "Label": [
+            "CODE"
+        ],
+        "Job": [
+            "PROMETHEUS"
+        ],
+        "Instance": [
+            "LOCALHOST:9090"
+        ],
+        "Exporter": [
+            "NODE EXPORTER",
+            "PROMETHEUS"
+        ],
+        "Configuration": [
+            "PROMETHEUS.YML"
+        ],
+        "Component": [
+            "PROMETHEUS SERVER"
+        ],
+        "Feature": [
+            "EXPRESSION BROWSER",
+            "GRAPHING INTERFACE"
+        ],
+        "System": [
+            "PROMETHEUS"
+        ]
+    },
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\design-doc_1.md": {
+        "ExploratoryDocument": [
+            "Prometheus is not feature complete",
+            "Thoughts about timestamps and durations in promql",
+            "Prometheus, openmetrics & otlp",
+            "Prometheus sparse histograms and promql",
+            "Quoting prometheus names"
+        ],
+        "Ecosystem": [
+            "Prometheus ecosystem"
+        ],
+        "Standard": [
+            "Openmetrics"
+        ]
+    },
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\comparison_2.md": {},
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\release-cycle_1.md": {},
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\roadmap_1.md": {},
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\concepts\\data_model_1.md": {},
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\concepts\\jobs_instances_1.md": {
+        "TimeSeries": [
+            "Up",
+            "Scrape_duration_seconds",
+            "Scrape_samples_post_metric_relabeling",
+            "Scrape_samples_scraped",
+            "Scrape_series_added",
+            "Scrape_timeout_seconds",
+            "Scrape_sample_limit",
+            "Scrape_body_size_bytes"
+        ],
+        "Label": [
+            "Job",
+            "Instance"
+        ],
+        "Sample": [
+            "Sample"
+        ],
+        "Job": [
+            "Job",
+            "Api-server"
+        ],
+        "Instance": [
+            "Instance",
+            "1.2.3.4:5670",
+            "1.2.3.4:5671",
+            "5.6.7.8:5670",
+            "5.6.7.8:5671"
+        ],
+        "Feature": [
+            "Extra-scrape-metrics"
+        ],
+        "Version": [
+            "V2.10"
+        ],
+        "Configuration": [
+            "Honor_labels",
+            "Scrape_config"
+        ]
+    }
+}

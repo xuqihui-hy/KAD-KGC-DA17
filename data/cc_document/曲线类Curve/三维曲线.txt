@@ -1,0 +1,12 @@
+三维曲线
+当用户提出创建三维曲线时，必须调用"create-curve-by-interpolation-points"功能。
+传入参数：
+interpolationPointsName：曲线名称
+pickPnts：插值点数组，至少需要2个点
+isClosed：是否闭合曲线，0表示开放，1表示闭合
+说明：
+完整示例代码，必须严格按照以下格式：
+Curve.createCurveByInterpolationPoints('三维曲线1',{
+  pickPnts: [new Point(0, 0, 0), new Point(10, 10, 10), new Point(20, 5, 15)],
+  isClosed: 0
+});

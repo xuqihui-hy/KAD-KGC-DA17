@@ -1,0 +1,43 @@
+曲面切除
+当用户提出曲面切除时，必须调用"create-cut-split"工具。
+传入参数：
+solidName: 要切除的实体名称
+surfaceName: 用于切除实体的面名称，必须与要切除的实体有重叠部分，如过实体中点等
+说明：
+1.切除之前必须保证切除面已经创建，若没有则必须调用创建基准面工具新建切除面。
+2.切除面必须与被分割的实体有重叠部分。
+3.CrownCAD代码示例：
+（1）若在调用此接口之前已定义过要切除的实体，并将实体名称传入。
+如存在Solid.createBox('Box', {
+    positionType: 0,
+    positionPoint: new Point(0, 0, 0),
+    length: 100,
+    width: 100,
+    height: 50
+});
+说明已经定义了实体Box，不用额外创建。将实体名称Box作为参数solidName的值传入。
+（2）若在调用此接口之前没有定义过要切除的实体，则需要先调用创建实体工具新建一简单实体，
+如：Solid.createBox('Box1', {
+    positionType: 0,
+    positionPoint: new Point(0, 0, 0),
+    length: 100,
+    width: 100,
+    height: 50
+});
+并将实体名称Box1作为参数solidName的值传入。
+（3）若在调用此接口之前没有定义过切除面，则需要先调用创建基准面工具新建切除面，
+如：Datum.createPlaneByThreePoints('CutPlane', {
+    threePnts: [
+        new Point(0, 0, 0),  
+        new Point(50, 50, 25), 
+        new Point(50, 0, 50)
+    ],
+    invertNormal: 0
+});
+并将切除面名称CutPlane作为参数surfaceName的值传入。
+（4）完整示例代码，必须严格按照以下格式：
+Solid.createCutSplit('', {
+    solidId: Query.getEntityIdByFeatureName('Box1'),
+    cutSurfaceId: Query.getEntityIdByFeatureName('CutPlane'),
+    isInvert: 0
+});

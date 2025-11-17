@@ -1,0 +1,27 @@
+三平面创建坐标系：
+当用户提出三平面创建坐标系时，必须调用“createCoordinateSystemByThreePlanes”工具。
+传入参数：
+xPlaneId：x面ID
+xPlaneInsId：x面ID所在实例
+yPlaneId：y面ID
+yPlaneInsId：y面ID所在实例
+zPlaneId：z面ID
+zPlaneInsId：z面ID所在实例
+xReverse：是否反向显示x轴,1：反向显示，0：不反向显示
+yReverse：是否反向显示y轴,1：反向显示，0：不反向显示
+zReverse：是否反向显示z轴,1：反向显示，0：不反向显示
+说明：
+1.三个参考平面必须两两正交
+2.三个参考平面必须是已存在的实体
+3.CrownCAD代码示例：
+Datum.createCoordinateSystemByThreePlanes('coordinateSystem', {
+    xPlaneId: 123,// 参考平面1的ID
+    xPlaneInsId: 'plane1',// 参考平面1的实例ID
+    yPlaneId: 456,// 参考平面2的ID
+    yPlaneInsId: 'plane2',// 参考平面2的实例ID
+    zPlaneId: 789,// 参考平面3的ID
+    zPlaneInsId: 'plane3',// 参考平面3的实例ID
+    xReverse: 0,
+    yReverse: 0,
+    zReverse: 0,
+});

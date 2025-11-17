@@ -1,0 +1,44 @@
+创建半圆柱体
+当用户提出创建半圆柱体时，必须调用"create-halfcylinder"工具。
+传入参数：
+cylinderName: 圆柱名称
+height: 圆柱高度
+radius: 圆柱底面半径
+center: 圆柱底面圆心坐标(点所在三维空间下的三维坐标)
+说明：
+1.在创建多个半圆柱体或者场景中有多个实体时，应该结合半圆柱高度、底面半径、中心点坐标等参数来确定合适的位置。
+2.半圆柱侧切面法向固定沿Z轴正方向
+3.CrownCAD代码示例：
+//绘制半球体
+  var x0 = 0;
+  var y0 = 0;
+  var z0 = 0;
+  var radius = 5;
+  var height = 20;
+//圆柱体
+var Cylinder = Solid.createCylinder('cylinder',{
+  positionType: 2,//定位方法：质心
+  positionPoint: new Point(x0,y0,z0),
+  direction: new Direction(new Point(0,0,0),new Point(0,1,0)),//默认以Y轴方向
+  radius: radius,
+  height: height,
+});
+//正方体
+var box = Solid.createBox('box',{
+  positionType: 0,//底面为中心
+  positionPoint: new Point(x0,y0,z0),//底面中心
+  length: height,
+  width: 2*radius,
+  height: radius,
+  lengthReverse: 0,
+  widthReverse: 0,
+  heightReverse: 0,
+  direction: new Direction(),
+});
+
+//布尔运算，生成半圆柱体
+Solid.booleanSubtract('boolean',{
+  entityBs: [box['entityId']],
+  entityA: Cylinder['entityId'] ,
+  keep: 0,
+});

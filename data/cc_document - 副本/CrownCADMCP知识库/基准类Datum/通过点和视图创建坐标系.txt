@@ -1,0 +1,22 @@
+通过点和视图创建坐标系：
+当用户提出通过点和视图创建坐标系时，必须调用“createCoordinateSystemByPointAndView”工具。 
+传入参数：
+originPoint：坐标系原点
+matrix：Matrix4矩阵
+xReverse：是否反向显示x轴,1：反向显示，0：不反向显示
+yReverse：是否反向显示y轴,1：反向显示，0：不反向显示
+zReverse：是否反向显示z轴,1：反向显示，0：不反向显示
+说明：
+1.传入的矩阵为4x4的矩阵，以列优先的顺序按一维数组传入，
+如：[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+2.矩阵是表示视图方向的Matrix4矩阵
+3.CrownCAD代码示例：
+var m = new Matrix4();
+m.fromArray([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+Datum.createCoordinateSystemByPointAndView('coordinateSystem', {
+    originPoint: new Point(0, 0, 0),
+    matrix: m,
+    xReverse: 0,
+    yReverse: 0,
+    zReverse: 0,
+});

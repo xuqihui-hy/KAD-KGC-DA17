@@ -1,0 +1,22 @@
+基准面 通过平面和平面外一点创建
+当用户提出通过平面和平面外一点创建基准面时，必须调用"create-plane-by-plane-point"工具。
+传入参数：
+datumPlaneName：基准面特征的标识名
+planeName：参考面名称，二选一，faceId未填时生效
+faceId：面的ID，二选一，优先级高于planeName
+invertNormal：是否翻转法向，0为不翻转，1为翻转
+paralPnt：平面外一点
+说明：
+1.AI调用并上传脚本时务必使用参考面名称，CrownCAD代码如下：
+Datum.createPlaneByPlanePoint('新基准面',{
+  planeId: Query.getEntityIdByFeatureName('前视基准面'),
+  invertNormal: 0,
+  paralPnt: new Point(0, 0, 10)
+});
+2.可手动传入面id生成脚本，代码如下：
+Datum.createPlaneByPlanePoint('新基准面1',{
+  faceId: 487,
+  invertNormal: 0,
+  paralPnt: new Point(0, 0, 10)
+});
+

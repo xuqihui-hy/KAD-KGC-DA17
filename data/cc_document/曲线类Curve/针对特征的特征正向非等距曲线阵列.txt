@@ -1,0 +1,36 @@
+//针对特征的特征正向非等距曲线阵列，简称正向的特征曲线阵列
+//必须注意的是，创建曲线阵列的时候，如果沿着曲线的方向不能使得新建的特征都在曲线（或者投影在曲线）上，就必须要反转曲线阵列的方向，比如如果原始特征在原点(0,0,0)，而曲线起点为(0,0,0)，终点(-1,0,0)，
+//那么就必须反转曲线阵列的方向
+//对于一个面来说，它的边界的方向相对于前视基准面或者上视基准面是顺时针的方向，
+//对于草图曲线或者草图直线，它的方向是从起点指向终点
+//参数列表：
+//curvePatternName：这是指创建的阵列的名字（创建出来的阵列是一个特征）
+//features：指的是需要进行特征曲线阵列的特征的名字的集合，是字符串数组，但是绝大多数情况下只需要提供一个特征就可以了
+//curves：指的是进行曲线阵列的曲线路径的id，如果是在草图中绘制的曲线，那么直接使用对应的草图id就可以了，草图id获取方式，例如“Query.getFeatureIdByFeatureName('草图2')”，
+// 如果需要使用面的边界的话，如果是草图平面的边界，那么需要先通过草图的名字查找草图id，例如tmp = Query.getFeatureIdByFeatureName('草图2')，
+// 然后tmp,tmp+1,tmp+2,tmp+3分别是，从正对着前视基准面的方向看的，草图平面的上边界、右边界、下边界、左边界
+//如果需要使用长方体的某条边作为曲线阵列的曲线，你可以通过getElementIdsByElementType查询，比如如果你需要查询“长方体1”的边元素的id，
+//你可以首先var tmp = Query.getEntityIdByFeatureName('长方体1'));
+//然后var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Edge)，
+//spacing：指的是阵列时，实体之间的间距，是指创建的实体之间中心点的间距，显然不能小于实体的尺寸否则会重叠
+//instanceNum：指的是创建的实例总数，也就是通过实体正向曲线阵列后，最终总共有几个实例
+//说明：
+//当用户要求创建特征正向曲线阵列时，必须调用工具“FeaturePositiveCurvePattern”完成
+//示例代码如下，必须要严格遵照示例代码：
+//除了标注固定以外的部分的参数都是传入的参数
+//Solid.curvePattern('curvePatternName', {
+//  baseType: 1, //固定的
+//  body: [], 
+//  features: [Query.getFeatureIdByFeatureName('螺纹孔1'),Query.getFeatureIdByFeatureName('螺纹孔2')], 
+//  curves: [283，898], 
+//  spacing: 10,
+//  instanceNum: 5,
+//  reverse: 0, //固定的
+//  equalSpacing: 0, //固定的
+//  curveMethod: 0, //固定的
+//  alignmentMethod: 0, //固定的
+//  skipInstance: 0, //固定的
+//  instancesToSkip: [], //固定的
+//  geometryPattern: 0, //固定的
+//  curvesInsId: [''], //固定的
+//});

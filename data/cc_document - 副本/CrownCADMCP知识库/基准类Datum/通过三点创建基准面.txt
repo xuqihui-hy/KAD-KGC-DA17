@@ -1,0 +1,11 @@
+//通过三点创建基准面
+//用户指定空间中三个点的坐标，然后根据这三个点来创建一个通过这三个点的基准面
+//传入参数：
+//datumPlane：创建的基准面的名字
+//threePnt：存储了点的坐标的数组，存储了三个点的坐标
+//invertNormal：表示是否翻转法向，1表示是，默认为0
+//以下是示例调用，必须严格按照示例格式：
+//Datum.createPlaneByThreePoints('datumPlaneName', {
+//threePnts: [new Point(1,2,3),new Point(3,4,5),new Point(4,5,6)],
+//invertNormal: ${ invertNormal },
+//});

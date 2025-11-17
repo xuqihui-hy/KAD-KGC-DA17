@@ -1,0 +1,33 @@
+扫描草图/凸台/基体
+当用户提出扫描草图时，必须调用"sweep-sketch"工具。
+传入参数：
+solidName: 要创建出来的实体名称
+sketchName: 要扫描的草图名称，不能平行于扫描路径平面，路径起点坐标必须是草图的中心点坐标。
+pathName: 要扫描的路径名称，路径方向不能平行扫描草图的平面，路径起点坐标必须是草图轮廓的中心点坐标。
+说明：
+1.实体扫描的草图必须是闭合的草图区域。
+2.扫描草图之前必须保证草图已经创建，若没有则必须调用创建草图工具新建草图。
+3.CrownCAD代码示例：
+（1）若在调用此接口之前已定义过闭合的草图，并将草图名称传入。
+如存在Sketch.createSketch('Sketch1', Query.getEntityIdByFeatureName('前视基准面'));
+Sketch.createCircle(new Point(0, 0, 0), new Point(5, 0, 0), 0);
+Sketch.exitSketch();
+说明已经定义了草图Sketch1，不用额外创建。将草图名称Sketch1作为参数sketchName的值传入。
+（2）若在调用此接口之前没有定义过扫描草图，则需要先调用创建草图工具新建草图，
+如：Sketch.createSketch('NewSketch', Query.getEntityIdByFeatureName('前视基准面'));
+Sketch.createCircle(new Point(0, 0, 0), new Point(5, 0, 0), 0);
+Sketch.exitSketch();
+并将草图名称NewSketch作为参数sketchName的值传入。
+（3）若在调用此接口之前没有定义过扫描路径，则需要再调用创建草图工具新建草图绘制扫描路径，
+如：Sketch.createSketch('path', Query.getEntityIdByFeatureName('右视基准面'));
+Sketch.createLine(new Point(0, 0, 0), new Point(10, 10, 0), 0);
+Sketch.exitSketch();
+并将路径名称path作为参数pathName的值传入。
+（4）完整示例代码，必须严格按照以下格式：
+Solid.sweep('solidName',{//扫描后的实体名称
+  sweepType: 0,
+  sweepProfile: Query.getEntityIdByFeatureName('NewSketch'),//通过前面创建的草图名称获取草图Id
+  sweepPath: [Query.getEntityIdByFeatureName('path')],//通过前面创建的路径草图名称获取路径Id
+  profileDirection: 2,
+  sweepDirection: 0, 
+});

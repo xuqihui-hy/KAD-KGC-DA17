@@ -1,0 +1,48 @@
+扫描切除
+当用户提出扫描草图时，必须调用"sweep-cut"工具。
+传入参数：
+sketchName: 要扫描的草图名称，不能平行于扫描路径平面，路径起点坐标必须是草图的中心点坐标。
+pathName: 要扫描的路径名称，路径方向不能平行扫描草图的平面，路径起点坐标必须是草图轮廓的中心点坐标。
+cutsolidName: 要切除的实体名称
+说明：
+1.实体放样的草图必须是闭合的草图区域。
+2.扫描切除之前必须保证草图已经创建，若没有则必须调用创建草图工具新建草图。
+3.草图经过路径扫描后的实体必须与要切除的实体有重叠部分。
+4.CrownCAD代码示例：
+（1）若在调用此接口之前已定义过要切除的实体，并将实体名称传入。
+如存在Solid.createBox('Box',{
+  positionType:0,
+  positionPoint:new Point(0, 0, 0),
+  length:50,
+  width:50,
+  height:50
+});
+说明已经定义了实体Box，不用额外创建。将实体名称Box作为参数cutsolidName的值传入。
+（2）若在调用此接口之前没有定义过实体，则需要先调用创建实体工具新建一简单实体，
+如：Solid.createBox('Box1',{
+  positionType:0,
+  positionPoint:new Point(0, 0, 0),
+  length:50,
+  width:50,
+  height:50
+});
+并将实体名称Box1作为参数cutsolidName的值传入。
+（3）若在调用此接口之前没有定义过扫描草图，则需要先调用创建草图工具新建草图，
+如：Sketch.createSketch('NewSketch', Query.getEntityIdByFeatureName('右视基准面'));
+Sketch.createCircle(new Point(0, 0, 0), new Point(5, 0, 0), 0);
+Sketch.exitSketch();
+并将草图名称NewSketch作为参数sketchName的值传入。
+（4）若在调用此接口之前没有定义过扫描路径，则需要再调用创建草图工具新建草图绘制扫描路径，
+如：Sketch.createSketch('PathSketch', Query.getEntityIdByFeatureName('前视基准面'));
+Sketch.createLine(new Point(-20, 0, 0), new Point(20, 0, 0), 0); 
+Sketch.exitSketch();
+并将路径名称PathSketch作为参数pathName的值传入。
+（5）完整示例代码，必须严格按照以下格式：
+Solid.sweepCut('',{
+  sweepType: 0,
+  sweepProfile: Query.getEntityIdByFeatureName('NewSketch'),
+  sweepPath: [Query.getEntityIdByFeatureName('PathSketch')],
+  profileDirection: 2,
+  sweepDirection: 0,
+  cutSolids: [Query.getEntityIdByFeatureName('Box1')],
+});

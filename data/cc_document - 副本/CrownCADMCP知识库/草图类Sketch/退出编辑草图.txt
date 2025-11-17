@@ -1,0 +1,20 @@
+退出编辑草图：
+当用户提出退出编辑草图要求时，必须调用 "exit-edit-sketch" 工具。
+传入参数：
+sketchName：要退出编辑的草图名称，字符串类型
+说明：
+（1）sketchName 为需要退出编辑状态的草图名称，需确保与之前编辑的草图名称一致
+（2）只有前面先编辑草图，才能退出编辑草图。
+（3）正确代码示例：
+// 1. 创建草图
+Sketch.createSketch('mySketch', Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 在草图上绘制正方形
+Sketch.createRectangle(new Point(-10, 10, 0), new Point(10, -10, 0), 0);
+// 3. 退出草图
+Sketch.exitSketch();
+// 4. 重新编辑草图
+Sketch.editSketch('mySketch');
+// 5. 在草图上追加圆形
+var circle1 = Sketch.createCircle(new Point(0, 0, 0), new Point(5, 0, 0), 0);
+// 6. 退出编辑草图
+Sketch.exitEditSketch('mySketch');

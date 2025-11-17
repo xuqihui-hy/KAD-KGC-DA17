@@ -1,0 +1,9 @@
+创建草图矩形
+当用户提及创建草图矩形时，必须调用"create-sketch-rectangle"工具。
+传入参数：
+startPnt: 矩形的起始点坐标(点所在草图平面的局部二维坐标,z轴必须为0)，startPnt 是矩形的左上角点，与 endPnt 互为对角点
+endPnt: 矩形的结束点坐标(点所在草图平面的局部二维坐标,z轴必须为0)，endPnt 是矩形的右下角点，与 startPnt 互为对角点
+说明：
+示例代码
+var Rectangle = Sketch.createRectangle(new Point(0,0,0), new Point(10,10,0), 0);
+//Rectangle为elementVariableName矩形名称，startPnt：new Point(0,0,0), endPnt：new Point(10,10,0)

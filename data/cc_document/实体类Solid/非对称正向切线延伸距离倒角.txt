@@ -1,0 +1,22 @@
+// 非对称正向切线延伸距离倒角
+//参数列表：
+//ChamferName：创建的倒角的名字
+//distance：倒角的距离1，表示的是倒角的上边缘到原来的边的距离，你可以理解为倒角的上侧的尺寸
+//distance2：倒角的距离2，表示的是倒角的下边缘到原来的边的距离，你可以理解为倒角的下侧的尺寸
+//elements：这是要进行倒角操作的元素的id集合,如果你不知道要进行倒角的元素id，你可以通过getElementIdsByElementType查询，比如如果你需要查询“长方体1”的边元素的id，
+//你可以首先var tmp = Query.getEntityIdByFeatureName('长方体1'));
+//然后var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Edge)，此时tmp2就是长方体1的所有边元素的id，然后挑选之，
+//其中对于长方体，查询结果的0-3是从正对着前视基准面视角看的，长方体后面的面的四条边，4-7是从前视基准面看的，前面的面的四条边，8-11是其余的侧面4条边
+//如果是面元素就改为var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Face)
+//其中对于长方体，分别为从正对着前视基准面的视角看到的[后面，前面，下面，上面，右面，左面]
+//elementTypes：这是和elements里面的元素一一对应的element的类型，0表示边，1表示面
+//示例代码：必须严格遵照示例代码：
+//Solid.createChamfer('MyChamferName', {
+//    type: 1, //固定的
+//    tangentPropagation: 1, //固定的
+//    distance: 3, 
+//    distance2: 6,
+//    elements: [2,3,1], 
+//    elementTypes: [0,0,1],
+//    reverse: 0,
+//});

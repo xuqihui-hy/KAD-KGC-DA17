@@ -1,0 +1,14 @@
+删除面：
+当用户提出删除面时，必须调用“deleteFaces”工具。
+传入参数：
+deleteFacesName：要删除的面特征的标识名，编辑状态时调用
+deleteFaceIds：要删除的面ID数组,可以选取多个面
+isFix：是否修复开口，0：不修复，1：修复
+说明：
+1.被删除的"面"属于三维元素(element)，操作会修改其所属实体(entity)的几何结构
+2.当isFix=0时需要确保：不破坏实体的拓扑完整性，剩余几何仍保持闭合，当isFix=1时系统自动修补开口
+3.CrownCAD代码示例：
+Solid.deleteFaces('删除面特征', {
+    deleteFaceIds: [1, 2, 3],
+    isFix: 0,
+});

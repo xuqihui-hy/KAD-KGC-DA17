@@ -1,0 +1,14 @@
+创建球体
+当用户提出创建球体时，必须调用"create-sphere"工具。
+传入参数：
+sphereName: 球体名称
+radius: 球体半径
+center: 球体中心点坐标(点所在三维空间下的三维坐标)
+说明：
+1.在创建多个球体或者场景中有多个实体时，应该结合球体半径、中心点坐标等参数来确定合适的位置。
+2.CrownCAD代码示例：
+  Solid.createSphere('sphere',{
+	center: new Point(0,0,0),
+	radius: 10,
+});
+//sphere为球体名称，center为球体中心点坐标，radius为球体半径

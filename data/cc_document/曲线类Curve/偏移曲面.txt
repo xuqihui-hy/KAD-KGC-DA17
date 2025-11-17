@@ -1,0 +1,34 @@
+偏移曲面
+当用户提出偏移曲面要求时，必须调用 "offset-surface" 工具。
+传入参数：
+offsetSurfaceName：特征的标识名，编辑状态时调用，字符串类型
+surfaceInfo：被偏移曲面元素实体 ID，字符串类型
+distance：偏移距离，数值类型
+reverse：偏移方向，0：向外偏移，1：向内偏移，数值类型
+说明：
+（1）surfaceInfo 需为有效的曲面元素实体 ID
+（2）distance 为偏移的距离值，reverse 用于控制偏移方向
+（3）接口返回值: 偏移曲面特征信息（KVObject），如offsetSurfaceInfo={'id': 7, 'name': '偏移曲面', 'entityId': 63, 'instanceId': ''}，访问方式是offsetSurfaceInfo['entityId']
+（4）正确代码示例：
+// 创建草图圆
+Sketch.createSketch("圆草图", Query.getEntityIdByFeatureName("前视基准面"));
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(50, 0, 0), 0);
+Sketch.exitSketch();
+
+// 拉伸曲面
+var extrudeSurfaceInfo = Surface.extrudeSurface("圆柱曲面", {
+  curveIds: [circleId],
+  height1: 100,
+  reverse: 0
+});
+
+// 获取曲面实体ID
+var extrudeSurfaceId = Query.getEntityIdByFeatureName("圆柱曲面");
+
+// 偏移曲面
+var offsetSurfaceInfo = Surface.offsetSurface("偏移曲面", {
+  surfaceIds: Query.getElementIdsByElementType(extrudeSurfaceId, ElementType.Face),
+  distance: 10,
+  modeType: 1,
+  reverse: 0
+});

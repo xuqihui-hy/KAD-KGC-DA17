@@ -1,0 +1,30 @@
+查询点是否与实体相交
+当用户提出查询点是否与实体相交时，必须调用"getElementPointIntersect"工具。
+传入参数：
+Point: 用来相交的点
+entityName: 实体名称
+elementIdVariable: 用于接收接口返回值的变量名称
+1.查询点是否与实体相交之前必须保证实体已经创建，所需的点（Point）已经创建。
+2.CrownCAD代码示例：
+完整示例代码，必须严格按照以下格式：
+// 创建长方体实体
+Solid.createBox('Box1', {
+positionType: 0,
+positionPoint: new Point(0, 0, 0),
+length: 10,
+width: 10,
+height: 10
+});
+
+// 查询与点(5,5,5)相交的元素
+var intersectElements = Query.getElementIntersect({
+type: 1, // 1表示点相交
+point: new Point(5, 5, 5),
+direction: new Direction(),
+entityId: Query.getEntityIdByFeatureName('Box1'),
+includeHide: 0,
+instanceId: ''
+});
+3.查询结果：
+若print(intersectElements);将得到以下结果：
+{'Intersect': [{'Type': 19, 'EntId': 189, 'EleId': 178, 'Dist': 0.0, 'InsId': ''}, {'Type': 19, 'EntId': 189, 'EleId': 183, 'Dist': 0.0, 'InsId': ''}, {'Type': 20, 'EntId': 189, 'EleId': 101, 'Dist': 0.0, 'InsId': ''}]}

@@ -1,0 +1,26 @@
+一点两线创建坐标系：
+当用户提出一点两线创建坐标系时，必须调用“createCoordinateSystemByOnePointAndTwoLines”工具。
+传入参数：
+originPoint：坐标系原点
+directionType：方向类型，directionType应为 2或 3或 4
+direction1：第一个方向向量，通过两个点坐标确定向量方向。
+direction2：第二个方向向量，通过两个点坐标确定向量方向。
+xReverse：是否反向显示x轴，1：反向显示，0：不反向显示
+yReverse：是否反向显示y轴，1：反向显示，0：不反向显示
+zReverse：是否反向显示z轴，1：反向显示，0：不反向显示
+说明：
+1.directionType为2时，direction1为x轴方向，direction2为y轴方向
+2.directionType为3时，direction1为x轴方向，direction2为z轴方向
+3.directionType为4时，direction1为y轴方向，direction2为z轴方向
+4.两条方向线不能平行，否则无法确定坐标系
+5.CrownCAD代码示例：
+Datum.createCoordinateSystemByOnePointAndTwoLines('coordinateSystem',{
+  originPoint: new Point(0, 0, 0),
+  directionType: 2,
+  direction1: new Direction(new Point(0, 0, 0), new Point(10, 0, 0)),
+  direction2: new Direction(new Point(0, 0, 0), new Point(0, 10, 0)),
+  xReverse: 0,
+  yReverse: 0,
+  zReverse: 0,
+});
+

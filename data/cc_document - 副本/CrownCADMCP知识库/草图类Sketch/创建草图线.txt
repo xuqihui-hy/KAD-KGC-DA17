@@ -1,0 +1,10 @@
+创建草图线
+当用户提及创建草图线时，必须调用"create-sketch-line"工具。
+传入参数：
+startPnt: 起始点坐标(点所在草图平面的局部二维坐标,z轴必须为0)
+endPnt: 结束点坐标，(所在草图平面的局部二维坐标,z轴必须为0)
+elementVariableName: 用于接收接口返回值的变量名称
+说明：
+示例代码
+var Line = Sketch.createLine(new Point(0,0,0), new Point(0,10,0), 0);
+//Line为elementVariableName，startPnt：Point(0,0,0), endPnt：Point(0,10,0)

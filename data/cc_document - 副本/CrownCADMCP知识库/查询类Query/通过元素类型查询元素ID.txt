@@ -1,0 +1,36 @@
+通过元素类型查询元素 ID
+当用户提出通过元素类型查询元素 ID 要求时，必须调用 "get-element-ids-by-element-type" 工具。
+传入参数：
+elementId：用于接收元素 ID 的变量名，字符串类型
+entityId：实体的 Id，字符串类型
+elementType：元素的类型，允许类型有 Face、Edge、Vertex，调用方式分别为 ElementType.Face、ElementType.Edge、ElementType.Vertex，字符串类型
+说明：
+（1）elementType 参数需按 ElementType. 元素类型格式传入
+（2）接口返回值: ElementIds (List)，如果要获取某个元素，需要添加下标进行访问，如vertexElements[0]
+（3）正确代码示例：
+// 1. 创建立方体
+Solid.createBox('box1', {
+    positionType: 0,
+    positionPoint: new Point(0, 0, 0),
+    length: 10,
+    width: 10,
+    height: 10
+});
+
+// 2. 获取立方体实体ID（返回数组类型）
+var boxEntityId = Query.getEntityIdsByEntityType(EntityType.Solid);
+
+// 3. 获取顶点元素ID（返回数组类型）
+var vertexElements = Query.getElementIdsByElementType(boxEntityId[0], ElementType.Vertex);
+
+// 4. 获取边元素ID（返回数组类型） 
+var edgeElements = Query.getElementIdsByElementType(boxEntityId[0], ElementType.Edge);
+
+// 5. 获取面元素ID（返回数组类型）
+var faceElements = Query.getElementIdsByElementType(boxEntityId[0], ElementType.Face);
+
+// 6. 打印结果
+print("立方体实体ID: " + boxEntityId[0]);
+print("顶点元素ID: " + vertexElements);
+print("边元素ID: " + edgeElements); 
+print("面元素ID: " + faceElements);

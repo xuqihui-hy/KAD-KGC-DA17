@@ -1,0 +1,19 @@
+//三点中心点矩形
+//在草图中，指定中心点、上顶点、右上顶点创建三点中心点矩形
+//参数列表：
+//centerPoint：中心点的坐标，例如[0,0,0]
+//middlePoint：上顶点的坐标，例如[1,0,0]
+//endPoint：右上顶点的坐标，例如[1,1,0]
+// 并将草图名称NewSketch作为参数sketchName的值传入。
+//示例代码：
+//（1）若在调用此接口之前已定义过闭合的草图，并将草图名称传入。
+// 如存在Sketch.createSketch('Sketch1', Query.getEntityIdByFeatureName ('前视基准面'));
+// Sketch.createRectangle(new Point(0, 0, 0), new Point(50, 30, 0));
+// Sketch.exitSketch();
+// 说明已经定义了草图Sketch1，不用额外创建。将草图名称NewSketch作为参数sketchName的值传入。
+// （2）若在调用此接口之前没有定义过草图，则需要先调用创建草图工具新建草图，
+// 如：Sketch.createSketch('NewSketch', Query.getEntityIdByFeatureName ('前视基准面'));
+// Sketch.createRectangle(new Point(0, 0, 0), new Point(50, 30, 0));
+// Sketch.exitSketch();
+// （3）创建三点中心点矩形
+//Sketch.createThreePointCenterRectangle(new Point[0,0,0], new Point[1,0,0], new Point[1,1,0]);

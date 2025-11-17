@@ -1,0 +1,33 @@
+设置实体颜色：
+当用户提出设置颜色要求时，必须调用"set-entitycolor"工具。
+传入参数：
+entityId：要修改颜色的实体ID，整型，需要通过实体名称获取
+colorVal：十六进制颜色值，如#FF0000
+opacity：透明度，0-1之间,默认为1
+说明：
+（1）entityId要通过实体名称获取
+如：已创建了拉伸草图后的实体SolidName，必须通过以下方式获取entityId：
+Query.getEntityIdByFeatureName ('SolidName')
+（2）colorVal为十六进制颜色值，如#FF0000，如果用户没有指定颜色，你需要根据物体的常识设置默认颜色。
+（3）正确代码示例：
+//省略部分代码
+//。。。
+比如上文已经创建了一个实体，需要设置这个实体的颜色
+Solid.extrude('Extrude1',{
+  sketch: Query.getEntityIdByFeatureName('RectSketch'),
+  reverse: 0,
+  extrudeType1: 0,
+  height1: 20,
+  directionType: 1,
+  direction: new Direction(new Point(0, 0, 0), new Point(0, 0, 1))
+});
+//读取实体的名称Extrude1
+Common.setEntityColor(Query.getEntityIdByFeatureName ('Extrude1'),{
+  color: '#000000',
+  opacity: '0.5',
+});
+错误示例：直接将Id虚构出来：
+Common.setEntityColor(12345,{
+  color: 'FF0000',
+  opacity: '1',
+});

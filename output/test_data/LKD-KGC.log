@@ -1,0 +1,6 @@
+2025-11-12 14:24:36,524 - logger - ERROR - err: request_model() got an unexpected keyword argument 'model'
+2025-11-13 15:12:21,867 - logger - ERROR - err: request_model() got an unexpected keyword argument 'model'
+2025-11-13 15:25:02,794 - logger - ERROR - err: request_model() got an unexpected keyword argument 'model'
+2025-11-13 15:56:08,004 - logger - ERROR - err: request_model() got multiple values for argument 'model'
+2025-11-13 15:59:17,897 - logger - ERROR - err: Error code: 404 - {'error': {'message': 'The model `Qwen2-VL-72B` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': '00f82e87-9439-44ef-b84c-1c35d2a969cd'}
+2025-11-13 16:21:17,695 - logger - ERROR - err: Connection error.

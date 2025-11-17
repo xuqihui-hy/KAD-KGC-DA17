@@ -1,0 +1,68 @@
+//创建卡片模型的工具
+//参数列表：
+//number：指的是创建的临时草图的编号，可以任选一个数字，也指的是创建的卡片的编号，比如编号取520，创建的卡片的实体名称为“extrude520”
+//length：指的是创建的卡片的长，是一个整数
+//width：指的是创建的卡片的宽，是一个整数
+//height：指的是创建的卡片的高，是一个整数
+//radiu：指的是卡片的边缘圆角的半径，这个值应该设置的比较小，不能大于宽度的一半
+//需要注意的是，当用户想要创建卡片的时候，必须调用card工具，
+//card工具创建的卡片的中心固定在原点，法向固定垂直朝上，
+//示例代码如下，必须严格遵照示例代码的模式：
+////创建草图
+// Sketch.createSketch('520', 8);
+// var endPoint = new Point(30,15,0);
+// Sketch.createRectangleByCenter(new Point(0,0,0), endPoint); //固定的
+// Sketch.exitSketch();
+// //拉伸基台创建长方体
+// Solid.extrude('extrude520', {
+//     sketch: Query.getEntityIdByFeatureName('sketch520'),
+//     reverse: 0, //固定的
+//     directionType: 0, //固定的
+//     direction: new Direction(), // 这里硬编码了 new Direction()，固定的
+//     extrudeType1: 0, //固定的
+//     height1: 5,  
+//     toSurface1: 0, //固定的
+//     toSurface1InsId: '', //固定的
+//     toVertex1: new Point(), // 硬编码了 new Point()，固定的
+//     reverseSurDis1: 0, //固定的
+//     transSurface1: 0,//固定的
+//     draftType1: -1,//固定的
+//     angle1: 0,//固定的
+//     extrudeType2: -1,//固定的
+//     height2: 0,//固定的
+//     toSurface2: 0,//固定的
+//     toSurface2InsId: '',//固定的
+//     toVertex2: new Point(), // 硬编码了 new Point()//固定的
+//     reverseSurDis2: 0,//固定的
+//     transSurface2: 0,//固定的
+//     draftType2: -1,//固定的
+//     angle2: 0,//固定的
+//     offsetType: -1,//固定的
+//     distance: 0,//固定的
+//     reverseOffset: 0,//固定的
+//     thicknessType: -2,//固定的
+//     thickness1: 0,//固定的
+//     thickness2: 0,//固定的
+//     mergeType: 0,//固定的
+//     mergeSolids: [],//固定的
+// });
+// //获取长方体四条竖直边的id
+// var EntityId = Query.getEntityIdByFeatureName('extrude520');
+// var ElementIds = Query.getElementIdsByElementType(EntityId, ElementType.Edge); //固定的
+// var selectedElementSubset = [
+//     ElementIds[1], // 获取索引为 1 的元素//固定的
+//     ElementIds[3], // 获取索引为 3 的元素//固定的
+//     ElementIds[5], // 获取索引为 5 的元素//固定的
+//     ElementIds[8]  // 获取索引为 8 的元素//固定的
+// ];
+// //对竖直边进行圆角
+// Solid.createFillet('Fillet${number}', {
+//     type: 0,//固定的
+//     tangentPropagation: 1,//固定的
+//     elements: selectedElementSubset, // selectedElementSubset 是一个包含数字ID的数组，是先前的查询结果
+//     radius: [2, 2, 2, 2], 
+//     multiRadiusFillet: 1,//固定的
+//     instanceNumber: 0,//固定的
+//     internalPoints: [],//固定的
+//     internalRadius: [],//固定的
+// });

@@ -1,0 +1,11 @@
+创建平行四边形
+当用户提及创建平行四边形时，必须调用"create-parallelogram"工具。
+传入参数：
+firstPnt: 平行四边形的第一个点
+secondPnt: 平行四边形的第二个
+thirdPnt: 平行四边形的第三个点
+说明：
+示例代码：
+Sketch.createSketch('sketchIndex', 8); 
+Sketch.createParallelogram(new Point(0,0,0), new Point(10,0,0), new Point(20,10,0));
+Sketch.exitSketch();

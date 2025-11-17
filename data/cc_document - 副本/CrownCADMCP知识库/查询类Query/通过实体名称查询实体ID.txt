@@ -1,0 +1,26 @@
+通过实体名称查询实体 ID
+当用户提出通过实体名称查询实体 ID 要求时，必须调用 "get-entity-id-by-name" 工具。
+传入参数：
+entityId：用于接收实体 ID 的变量名，字符串类型
+entityName：实体的名字，字符串类型
+instanceId：实例的 Id，装配使用时需要的参数，字符串类型，可选
+说明：
+（1）instanceId 参数在装配环境中使用
+（2）接口返回值是 Entities (List)，如果要获取某个entityId，需要添加下标进行访问，如surfaceId[0]
+（3）正确代码示例：
+// 1. 在前视基准面创建草图
+Sketch.createSketch('圆草图', Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 在草图中创建圆（圆心在原点，半径50）
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(50, 0, 0), 0);
+// 3. 退出草图
+Sketch.exitSketch();
+// 4. 拉伸曲面（高度100）
+var extrudeSurfaceInfo = Surface.extrudeSurface('圆柱曲面', {
+  curveIds: [circleId],
+  height1: 100,
+  reverse: 0
+});
+// 5. 通过实体名称查询实体ID
+var cylindricalSurfaceId = Query.getEntityIdByEntityName('圆柱曲面');
+// 6. 打印实体ID
+print("圆柱曲面的实体ID是：" + cylindricalSurfaceId);

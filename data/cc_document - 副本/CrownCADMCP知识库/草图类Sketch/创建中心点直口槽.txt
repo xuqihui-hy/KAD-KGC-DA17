@@ -1,0 +1,15 @@
+创建中心点直口槽
+当用户提出创建中心点直口槽要求时，必须调用 "create-sketch-center-straight-slot" 工具。
+传入参数：
+
+centerPnt：槽的中点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+endPnt：槽的终点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+radiusPnt：槽的半径点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+说明：
+（1）centerPnt、endPnt、radiusPnt 均需为草图平面的局部二维坐标，且 z 轴值必须为 0
+（2）该接口无返回值
+（3）三点不可以重合
+（4）正确代码示例：
+Sketch.createSketch('mySketch', Query.getEntityIdByFeatureName('前视基准面'));
+Sketch.createCenterStraightSlot(new Point(0, 0, 0), new Point(50, 0, 0), new Point(0, 10, 0));
+Sketch.exitSketch();

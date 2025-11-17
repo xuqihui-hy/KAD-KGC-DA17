@@ -1,0 +1,26 @@
+ 批量设置实体显隐性
+当用户提出批量设置实体显隐性要求时，必须调用"set-entitiesvisible"工具。
+传入参数：
+entityIds：要修改显隐性的实体ID数组
+isVisible：是否可见，1可见，0不可见
+说明：
+（1）entityIds要通过实体名称获取
+如：已创建了拉伸草图后的实体SolidName，则可以通过以下方式获取entityId：
+Query.getEntityIdByFeatureName ('SolidName')
+（2）正确代码示例：
+Solid.createBox('box',{
+  positionType: 0,
+  positionPoint: new Point(0,0,0),
+  length: 40,
+  width: 50,
+  height: 60,
+  lengthReverse: 0,
+  widthReverse: 0,
+  heightReverse: 0,
+  direction: new Direction(),
+});
+Solid.createSphere('sphere',{
+  center: new Point(80,0,0),
+  radius: 30,
+});
+ Common.setEntitiesVisible([Query.getEntityIdByFeatureName ('box'),Query.getEntityIdByFeatureName ('sphere')], 0);

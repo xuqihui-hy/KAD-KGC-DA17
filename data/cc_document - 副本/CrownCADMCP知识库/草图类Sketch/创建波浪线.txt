@@ -1,0 +1,70 @@
+创建波浪线
+当用户提出创建波浪线要求时，必须调用 "create-wave-line" 工具。
+传入参数：
+startPoint：起点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+endPoint：终点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+amplitude：波浪振幅，数值类型，可选，默认值为 5
+frequency：波浪频率，数值类型，可选，默认值为 0.1
+说明：
+（1）startPoint 和 endPoint 需为草图平面的局部二维坐标，且 z 轴值必须为 0，两点不可重合；amplitude 和 frequency 若未指定，将使用默认值
+（2）该工具会在 "前视基准面" 上创建名为 "波浪线" 的新草图，并通过函数生成波浪线，波浪线由多个采样点组成的样条曲线构成
+（3）创建的变量名称和上下文有冲突时注意更改
+（4）正确代码示例：
+// 创建波浪线
+var startPoint = new Point(-150, -200, 0);
+var endPoint = new Point(100, 400, 0);
+var amplitude = 5;
+var frequency = 0.1;
+
+// 创建新草图
+Sketch.createSketch('波浪线', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 创建波浪线函数
+function createWaveLine(startPoint, endPoint, amplitude, frequency) {
+    // 计算起点和终点之间的距离
+    var length = Math.sqrt(Math.pow(endPoint.x - startPoint.x, 2) + Math.pow(endPoint.y - startPoint.y, 2));
+    
+    // 根据距离计算采样点数量（每10mm一个点）
+    var pointCount = Math.floor(length / 10);
+    var points = [];
+    var pointIndex = 0;
+    var angle = 0;
+    // 计算角度
+    if (endPoint.x - startPoint.x != 0) {
+        angle = Math.atan((endPoint.y - startPoint.y) / (endPoint.x - startPoint.x));
+    }
+    // 当线段平行于Y轴时的特殊处理
+    if (endPoint.x - startPoint.x == 0) {
+        if (endPoint.y > startPoint.y) {
+            angle = Math.pi() / 2;
+        } else {
+            angle = -1*Math.pi() / 2;
+        }
+    }
+    // 生成样条曲线点
+    for (var i = 0; i <= pointCount; i++) {
+        var t = i / pointCount;
+        var x = startPoint.x + t * (endPoint.x - startPoint.x);
+        var y = startPoint.y + t * (endPoint.y - startPoint.y);
+        
+        // 计算波浪偏移
+        var offset = amplitude * Math.sin(t * length * frequency);
+        
+        // 应用偏移（垂直于线段方向）
+        var perpendicularAngle = angle + Math.pi() / 2;
+        var offsetX = offset * Math.cos(perpendicularAngle);
+        var offsetY = offset * Math.sin(perpendicularAngle);
+        
+        // 创建带波浪偏移的点
+        points.add(new Point(x + offsetX, y + offsetY, 0));
+        pointIndex++;
+    }
+    
+    // 创建样条曲线
+    Sketch.createIntpCurve(points);
+}
+// 生成波浪线
+createWaveLine(startPoint, endPoint, amplitude, frequency);
+// 退出草图
+Sketch.exitSketch();
+  

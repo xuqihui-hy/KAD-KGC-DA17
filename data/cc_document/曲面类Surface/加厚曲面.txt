@@ -1,0 +1,25 @@
+加厚曲面
+当用户提出加厚曲面时，必须调用"thickenSurface"工具。
+传入参数：
+thickenName: 生成实体名称
+thickenSurfaceName: 加厚曲面面名称
+thickness: 加厚的厚度
+outward: 加厚类型（0方向朝外（默认）、1方向朝内、2双向加厚）
+1.加厚曲面之前必须保证曲面已经创建，若没有则必须先创建曲面。
+2.CrownCAD代码示例：
+完整示例代码，必须严格按照以下格式：
+// 创建曲面
+Sketch.createSketch('surface_sketch', Query.getEntityIdByFeatureName('前视基准面'));
+var sketch_line = Sketch.createLine(new Point(0, 0, 0), new Point(10, 5, 0), 0);
+Sketch.exitSketch();
+Surface.extrudeSurface('my_surface', {
+  curveIds: [Query.getEntityIdByFeatureName('surface_sketch')],
+  height1: 5
+});
+
+//加厚曲面
+Solid.thicken('thickened_solid', {
+  thickenSurfaceId: Query.getEntityIdByFeatureName('my_surface'),
+  thickness: 1,
+  outward: 0
+});

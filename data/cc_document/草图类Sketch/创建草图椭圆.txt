@@ -1,0 +1,10 @@
+创建草图椭圆
+当用户提及创建草图椭圆时，必须调用"create-ellipse"工具。
+传入参数：
+centerPnt: 椭圆的中心点
+minorPnt: 椭圆的半径 1 与椭圆的交点
+majorPnt: 椭圆的半径 2 与椭圆的交点
+示例代码：
+Sketch.createSketch('sketchIndex', 8); 
+Sketch.createEllipse(new Point(0,0,0), new Point(10,0,0), new Point(0,5,0));
+Sketch.exitSketch();

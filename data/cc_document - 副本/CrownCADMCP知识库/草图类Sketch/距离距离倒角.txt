@@ -1,0 +1,21 @@
+距离/距离倒角
+用户提出创建距离/距离倒角时，必须调用"create-chamfercurve"工具。
+传入参数：
+curveId1:倒角第一条边的ID
+curveId2:倒角第二条边的ID
+distance1：倒角第一条边的距离，距离≤待倒角线的尺寸
+distance2：倒角第二条边的距离，距离≤待倒角线的尺寸
+说明：
+（1）创建倒角前必须存在两条相交直线，若没有需要先创建直线。
+（2）创建的变量上下文有冲突时注意更改
+（3）代码示例：
+// 1. 创建草图
+Sketch.createSketch('ChamferDemo', 
+  Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 创建直线（返回值直接使用）
+var line1 = Sketch.createLine(new Point(0,0,0), new Point(30,0,0), 0); 
+var line2 = Sketch.createLine(new Point(0,0,0), new Point(0,30,0), 0); 
+// 3. 创建倒角（严格参数格式）
+Sketch.createChamferCurve(line1,line2,10,5);
+// 4. 退出草图
+Sketch.exitSketch();

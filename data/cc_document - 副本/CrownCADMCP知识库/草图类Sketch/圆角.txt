@@ -1,0 +1,19 @@
+圆角
+用户提出创建圆角时，必须调用"create-filletcurve"工具。
+传入参数：
+curveId1：圆角边 1 的 ID
+curveId2：圆角边 2 的 ID
+radius：圆角半径
+说明：
+（1）创建倒角前必须存在两条相交直线，若没有需要先创建直线。
+（2）创建的变量上下文有冲突时注意更改
+（3）示例代码：
+Sketch.createSketch('ChamferDemo', 
+  Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 创建直线
+var line1 = Sketch.createLine(new Point(0,0,0), new Point(30,0,0), 0); 
+var line2 = Sketch.createLine(new Point(0,0,0), new Point(0,30,0), 0); 
+// 3. 创建圆角（严格参数格式）
+Sketch.createFilletCurve(line1,line2,10);：
+// 4. 退出草图
+Sketch.exitSketch();

@@ -1,0 +1,24 @@
+创建椭圆圆弧
+当用户提出创建椭圆圆弧时，必须调用"create-sketch-arc-Ellipse"工具。
+传入参数：
+centerPnt:椭圆的中心点(点所在草图平面的局部二维坐标,z轴必须为0)
+minorPnt: 椭圆的半径1与椭圆的交点(点所在草图平面的局部二维坐标,z轴必须为0)
+majorPnt: 椭圆的半径2与椭圆的交点(点所在草图平面的局部二维坐标,z轴必须为0)
+startAngle: 圆弧起始角度
+endAngle: 圆弧结束角度
+elementVariableName: 用于接收接口返回值的变量名称
+1.创建椭圆圆弧之前必须保证草图已经创建，若没有则必须调用创建草图工具新建草图。
+2.CrownCAD代码示例：
+完整示例代码，必须严格按照以下格式：
+// 创建草图环境
+Sketch.createSketch('EllipseArcSketch', Query.getEntityIdByFeatureName('前视基准面'));
+// 创建椭圆圆弧
+var arcElement = Sketch.createEllipseArc(
+    new Point(0, 0, 0),
+    new Point(0, 2, 0),
+    new Point(3, 0, 0),
+    0,   // 起始角度
+    90   // 结束角度
+);
+// 退出草图
+Sketch.exitSketch();

@@ -1,0 +1,11 @@
+创建草图圆（通过圆心与圆上一点创建）
+当用户提及创建草图圆时，必须调用"create-sketch-circle"工具。
+传入参数：
+centerPnt: 圆心点坐标(点所在草图平面的局部二维坐标,z轴必须为0)
+circlePnt: 圆上任意点坐标(点所在草图平面的局部二维坐标,z轴必须为0)
+elementVariableName: 用于接收接口返回值的变量名称
+说明：
+示例代码
+Sketch.createSketch('sketchIndex', 8); 
+Sketch.createCircle(new Point(0,0,0), new Point(10,10,0));
+Sketch.exitSketch();

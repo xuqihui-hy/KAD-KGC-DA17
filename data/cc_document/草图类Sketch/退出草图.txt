@@ -1,0 +1,13 @@
+退出草图
+当用户提及退出草图时，必须调用"exit-sketch"工具。
+传入参数：无
+说明：
+（1）创建草图之后必须调用"exit-sketch"退出草图工具，以退出草图。也就是退出草图之前必须有"create-sketch"创建草图操作.
+所以在检查完整的上下文脚本时应该检查创建与退出是否闭环。
+完整的脚本示例：
+// 创建草图
+Sketch.createSketch('sketch', Query.getEntityIdByFeatureName ('前视基准面'));  
+//相关草图操作
+//...
+// 退出草图
+Sketch.exitSketch();

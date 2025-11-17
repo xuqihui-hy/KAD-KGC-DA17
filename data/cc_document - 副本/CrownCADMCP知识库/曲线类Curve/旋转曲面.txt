@@ -1,0 +1,29 @@
+旋转曲面
+当用户提出旋转曲面要求时，必须调用 "revolve-surface" 工具。
+传入参数：
+revolveSurfaceName：特征的标识名，编辑状态时调用，字符串类型
+contours：被旋转的曲线 ID，整型 list，曲线可以是封闭的，也可以是不封闭的，数组类型
+rotAxis：旋转轴，轴类型
+angle：旋转角度，数值类型
+说明：
+（1）contours 需为有效的曲线 ID 数组，rotAxis 需明确旋转轴的定义
+（2）angle 为旋转的角度值，需根据实际需求设定合理角度
+（3）曲线的轮廓与轴不可相交
+（4）若选择整个草图，则该草图中只能含有一个开环或闭环
+（4）接口返回值: 旋转曲面特征信息（KVObject），如revolveSurfaceInfo={'id': 7, 'name': '旋转曲面1', 'entityId': 63, 'instanceId': ''}，访问方式是revolveSurfaceInfo['entityId']
+（4）正确代码示例：
+// 在XY平面创建草图
+Sketch.createSketch("草图1", Query.getEntityIdByFeatureName("前视基准面"));
+ 
+// 在草图中创建圆
+var circle1 = Sketch.createCircle(new Point(80, 0, 0), new Point(50, 0, 0), 0);
+ 
+// 退出草图
+Sketch.exitSketch();
+ 
+// 旋转草图创建曲面 (绕Y轴旋转360度)
+var revolveSurfaceInfo = Surface.revolveSurface("旋转曲面1", {
+  contours: [circle1],
+  axis: new Axis(new Point(0, 0, 0), new Point(0, 100, 0)),
+  angle1: 360
+});

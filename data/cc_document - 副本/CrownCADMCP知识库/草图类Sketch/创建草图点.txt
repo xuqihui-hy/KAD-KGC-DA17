@@ -1,0 +1,9 @@
+创建草图点
+当用户提及创建草图点时，必须调用"create-sketch-point"工具。
+传入参数：
+x: 点的x坐标，浮点数
+y: 点的y坐标，浮点数
+elementIdVariable: 用于接收接口返回值的变量名称
+示例代码：
+var point= Sketch.createPoint(10,10);
+//point为elementIdVariable，x：10, y：10

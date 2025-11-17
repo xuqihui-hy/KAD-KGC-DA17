@@ -1,0 +1,28 @@
+孔
+当用户提出打孔时，必须调用"create-hole"工具。
+传入参数：
+solidName: 被打孔的实体名称。
+holePoint：孔中心点的坐标。
+diameter: 孔的直径。
+endCondition: 结束条件,只能为0或1；默认为1；0表示全部贯穿， 1表示给定深度。
+depth：指定孔的深度。
+说明：
+（1）endCondition为0时表示打孔贯穿物体，这种情况下不用定义depth，endCondition为1时才需要定义depth的值。
+（2）solidName必须是要被打孔的物体的名称，如之前已经创建好了一个物体
+Solid.createBox('box1',{
+positionType:0,
+positionPoint:new Point(0, 0, 0),
+length:100,
+width:100,
+height:100
+});
+则必须要把这个物体的命名（上面代码中的box1）传给solidName。
+（3）完整示例代码，必须严格按照以下格式：
+var Face_ = Query.getElementIdsByElementType(Query.getEntityIdByFeatureName('solidName'), ElementType.Face);
+Solid.createHole('',{
+holeFace: Face_[0],
+holePoint: （0,0,0）,
+endCondition: 1,
+depth: 10,
+diameter: 5,
+});

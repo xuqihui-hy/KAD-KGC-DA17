@@ -1,0 +1,22 @@
+设置实体名称
+当用户提出设置实体名称要求时，必须调用"set-entityname"工具。
+传入参数：
+entityId：要修改名称的实体ID，整型，需要通过实体名称获取
+entityName：实体名称
+说明：
+（1）entityId要通过实体名称获取
+如：已创建了拉伸草图后的实体SolidName，则可以通过以下方式获取entityId：
+Query.getEntityIdByFeatureName ('SolidName')
+（2）正确代码示例：
+Solid.createBox('box',{
+  positionType: 0,
+  positionPoint: new Point(0,0,0),
+  length: 40,
+  width: 50,
+  height: 60,
+  lengthReverse: 0,
+  widthReverse: 0,
+  heightReverse: 0,
+  direction: new Direction(),
+});
+Common.setEntityName(Query.getEntityIdByFeatureName ('box'), 'Box1');

@@ -1,0 +1,111 @@
+创建齿轮模型
+创建齿轮模型应该严格按照以下示例代码的步骤进行，并且将各个小步骤转化成调用已有的MCP工具：
+（1）根据下面示例代码注释的提示调用相对应的MCP工具生成代码
+（2）如果在MCP里找不到与注释相对应的工具，直接使用实例代码并替换变量即可，不要额外生成代码
+（3）照抄示例代码的上下文语境，示例代码中创建的变量一个不能少
+（4）当所有工具都调用完、步骤都执行完之后，合并所有代码并输出，对比合并的完整代码与示例代码，保证代码框架和思路一致参数传递正确
+//所需要定义的参数值
+entityName,:所创建齿轮的实体名称
+module：模数，1-20
+teeth：齿数，7-31
+pressureAngle：压力角，14-25
+width：齿宽：3-20
+//建模步骤与示例代码：
+//创建齿轮模型
+// 参数定义部分
+var module = 10;                  // 模数
+var teeth = 20;                   // 齿数
+var pressureAngle =20; // 压力角（单位：度）
+var width = 30;                   // 齿轮宽度（拉伸高度）
+
+// 几何参数计算
+var pitchRad = module * teeth / 2;     // 分度圆半径
+var PI = 3.1415926;//圆周率
+var basRad = pitchRad * Math.cos(pressureAngle * PI / 180); // 基圆半径
+var addendum = module;                 // 齿顶高
+var dedendum = 1.25 * module;          // 齿根高
+var outRad = pitchRad + addendum;      // 齿顶圆半径
+var rootRad = pitchRad - dedendum;     // 齿根圆半径
+var filletedRad = 0.3 * module;        // 圆角半径
+
+// Step 1：拉伸齿顶圆和中心轴孔（创建基础圆柱体）
+// 1.1 创建草图并绘制草图圆：创建草图并绘制两个同心圆（外圆、中心孔）
+var outSketch = Sketch.createSketch('', 0);//调用create-sketch
+var holeRad = outRad / 3.28;
+Sketch.createCircle(new Point(0, 0), new Point(outRad, 0));      // 调用create-circle,创建外圆
+Sketch.createCircle(new Point(0, 0), new Point(outRad/3, 0));    // 调用create-circle,创建中心孔
+Sketch.exitSketch();//调用exit-sketch，退出草图
+
+// 1.2 拉伸草图：形成基础实体
+var out = Solid.extrude('', {
+  sketch: outSketch['entityId'],
+  directionType: 0, // 默认方向
+  direction: new Direction(new Point(0, 0, 0), new Point(0, 0, -1)),
+  height1: width,
+});//调用extrude-sketch，拉伸outSketch草图
+
+// Step 2：绘制单个齿廓轮廓草图
+//调用create-sketch， 创建新草图
+var proSketch = Sketch.createSketch('', 066);
+
+// 2.1 创建辅助圆（基圆、齿顶圆、齿根圆）
+var basCirId = Sketch.createCircle(new Point(0, 0), new Point(basRad, 0));//调用create-circle,创建基圆
+var outCirId = Sketch.createCircle(new Point(0, 0), new Point(outRad, 0));//调用create-circle,创建齿顶圆
+var rootCirId = Sketch.createCircle(new Point(0, 0), new Point(rootRad, 0));//调用create-circle,创建齿根圆
+
+// 2.2 创建一条从齿根到基圆的线段（用作渐开线起点）
+var lineId = Sketch.createLine(new Point(rootRad, 0), new Point(basRad, 0));//调用create-sketch-line，创建线段
+
+// 2.3 绘制渐开线曲线（以极坐标方式）
+//调用create-parametric-equation-curve-in-cartesian-coordinate，创建笛卡尔坐标系下的参数方程曲线
+Sketch.createEquationCurve({
+  equationType: 2,     // 渐开线类型
+  coordinateType: 1,   // 笛卡尔坐标
+  equation1: String(basRad) + "*(sin(t)-t*cos(t))",
+  equation2: String(basRad) + "*(cos(t)+t*sin(t))",
+  startValue: 0,
+  endValue: 1,
+});
+
+// 2.4 裁剪渐开线部分
+var px = basRad*(Math.cos(1)+Math.sin(1));
+var py = basRad*(Math.sin(1)-Math.cos(1));
+//调用（）裁剪工具
+Sketch.createAutoTrimCurve(122, new Point(px, py)); // 122 = 上一条曲线的ID（建议存成变量）
+
+// 2.5 旋转线段+渐开线副本，用于另一侧齿面
+Sketch.createRotateElements([lineId, 122], new Point(0, 0), 90/teeth);
+
+// 2.6 调用mirror-sketch草图镜像，镜像出齿廓另一侧
+Sketch.createMirror([lineId, 122], 0, 1);
+
+// Step 3：修剪辅助圆（保留用于生成齿廓封闭区域）
+//调用四次剪裁工具（）
+Sketch.createAutoTrimCurve(basCirId, new Point(0, basRad));
+Sketch.createAutoTrimCurve(basCirId, new Point(basRad, 0));
+Sketch.createAutoTrimCurve(outCirId, new Point(0, outRad));
+Sketch.createAutoTrimCurve(rootCirId, new Point(0, rootRad));
+
+//Step 4：在根圆与直线之间创建圆角
+Sketch.createFilletCurve(lineId, rootCirId, filletedRad);//调用圆角工具
+Sketch.createFilletCurve(lineId + 5, rootCirId, filletedRad); //调用圆角工具
+
+Sketch.exitSketch();//调用exit-sketch，退出草图
+
+// //Step 5：调用extrude-cut拉伸切除，拉伸齿廓并执行布尔切除（差集）
+Solid.extrudeCut('toothPro', {
+  sketch: proSketch['entityId'],
+  reverse: 1, // 反向切除
+  height1: width,
+  cutSolids: [out['entityId']],
+});
+
+// //Step 6：调用create-circular-pattern圆周阵列复制齿廓
+Solid.circularPattern('name', {
+  baseType: 1,
+  body: 0,
+  features: [Query.getFeatureIdByFeatureName('toothPro')],
+  axis: new Axis(new Point(0, 0, 0), new Point(0, 0, 1)),
+  angle1: 360,
+  instanceNum1: teeth,
+});

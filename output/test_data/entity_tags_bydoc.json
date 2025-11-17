@@ -1,0 +1,52 @@
+{
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\concepts\\data_model_1.md": [
+        "Metric",
+        "TimeSeries",
+        "Label",
+        "Sample"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\concepts\\jobs_instances_1.md": [
+        "Job",
+        "Metric",
+        "Instance"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\comparison_2.md": [
+        "Capability",
+        "MonitoringSystem",
+        "MaintenanceModel"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\design-doc_1.md": [
+        "ExploratoryDocument",
+        "Proposal"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\first_steps_1.md": [
+        "Metric",
+        "System",
+        "Exporter",
+        "Configuration",
+        "Interface"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\glossary_1.md": [
+        "Concept",
+        "Component"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\overview_1.md": [
+        "Metric",
+        "UseCase",
+        "Feature",
+        "Organization",
+        "Component"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\release-cycle_1.md": [
+        "Version",
+        "Toolchain",
+        "Update",
+        "ReleaseCycle"
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\roadmap_1.md": [
+        "Ecosystem",
+        "Support",
+        "Standard",
+        "Security"
+    ]
+}

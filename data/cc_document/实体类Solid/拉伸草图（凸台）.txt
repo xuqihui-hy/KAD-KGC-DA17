@@ -1,0 +1,30 @@
+拉伸草图/凸台/基体
+当用户提出拉伸草图时，必须调用"extrude-sketch"工具。
+传入参数：
+solidName: 要创建出来的实体名称
+sketchName: 要拉伸的草图名称
+height: 要拉伸的高度
+direction: 要拉伸的方向向量，通过两个点坐标确定方向，第一个点是起始点(是所在三维空间下的三维点坐标)，第二个点是终止点(是所在三维空间下的三维点坐标)，这两个点形成的方向向量，必须平行于要拉伸草图所在平面的法向。
+说明：
+1.实体拉伸的草图必须是闭合的草图区域。
+2.拉伸草图之前必须保证草图已经创建，若没有则必须调用创建草图工具新建草图。
+3.CrownCAD代码示例：
+（1）若在调用此接口之前已定义过闭合的草图，并将草图名称传入。
+如存在Sketch.createSketch('Sketch1', Query.getEntityIdByFeatureName ('前视基准面'));
+Sketch.createRectangle(new Point(0, 0, 0), new Point(50, 30, 0));
+Sketch.exitSketch();
+说明已经定义了草图Sketch1，不用额外创建。将草图名称NewSketch作为参数sketchName的值传入。
+（2）若在调用此接口之前没有定义过草图，则需要先调用创建草图工具新建草图，
+如：Sketch.createSketch('NewSketch', Query.getEntityIdByFeatureName ('前视基准面'));
+Sketch.createRectangle(new Point(0, 0, 0), new Point(50, 30, 0));
+Sketch.exitSketch();
+并将草图名称NewSketch作为参数sketchName的值传入。
+（3）完整示例代码，必须严格按照以下格式：
+Solid.extrude('solidName',{//拉伸后的实体名称
+sketch: Query.getEntityIdByFeatureName('NewSketch'),//通过前面创建的草图名称获取草图Id
+reverse: 0,
+extrudeType1: 0,
+height1: 10,//拉伸高度
+directionType: 0,
+direction:new Direction(new Point(0,0,0),new Point(0,0,1))//拉伸方向
+});

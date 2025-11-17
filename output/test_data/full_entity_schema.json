@@ -1,0 +1,46 @@
+[
+    {
+        "TimeSeries": "A sequence of timestamped data points in Prometheus, each consisting of a float value and a millisecond timestamp, uniquely identified by a metric name and a set of labels to represent a specific measurement over time for system monitoring and analysis.",
+        "Label": "A key-value pair in Prometheus that provides dimensional context to a metric, where any change in a label's value (including addition or deletion) results in the creation of a new time series, and labels with names starting with '__' are reserved for internal system use."
+    },
+    {
+        "Sample": "A single data point in a Prometheus time series, consisting of a floating-point value and a millisecond-level timestamp, representing a measured metric at a specific point in time as defined in the Prometheus data model.",
+        "Job": "A logical grouping of one or more scrapable endpoints (instances) in Prometheus that share the same purpose, such as replicated processes, used to organize and identify targets during the scraping process.",
+        "Instance": "A single scrapable endpoint in Prometheus, typically corresponding to a process, which is the target of a scrape operation and is automatically labeled with 'job' and 'instance' metadata for identification."
+    },
+    {
+        "Capability": "Prometheus系统中按照路线图规划的特定功能,包括服务器端指标元数据支持、OpenMetrics标准和HTTP端点中的TLS/认证。",
+        "MaintenanceModel": "Prometheus的发布和维护策略,包括长期支持（LTS）版本（提供一年的漏洞修复和安全更新）和常规版本（每6周发布一次,发布后6周不再提供漏洞修复）。",
+        "ExploratoryDocument": "Prometheus设计过程中用于讨论未来可能性和技术挑战（如功能完整性、PromQL和OpenMetrics）的非实施方案文档,旨在引导集体探索而不承诺具体实施计划。"
+    },
+    {
+        "Proposal": "Prometheus生态系统中用于描述拟议更改或新功能的文档,存储在github.com/prometheus/proposals仓库中,供社区讨论和开发规划。",
+        "Exporter": "Prometheus生态系统中的组件,用于从目标系统（如服务器或应用程序）收集指标,并通过HTTP端点以Prometheus格式暴露,以便Prometheus服务器抓取和监控。",
+        "Configuration": "Prometheus服务器的配置设置（通常为YAML格式）,包含global（全局参数）、rule_files（告警规则文件）和scrape_configs（抓取配置）等部分,用于定义监控目标、抓取间隔和告警规则。"
+    },
+    {
+        "Concept": "Prometheus 中构成数据模型基础的抽象概念,包括时间序列（由指标名称和标签唯一标识的带时间戳数据点序列）、指标（数值测量）以及其他结构性元素（如作业和实例）",
+        "Component": "Prometheus 监控系统中的基本构建块,执行特定操作角色,例如数据抓取（导出器）、存储和查询处理（服务器）或告警处理（AlertManager）,共同实现系统的监控和告警功能"
+    },
+    {
+        "UseCase": "A specific application scenario of the Prometheus monitoring system, such as tracking time-series metrics for service reliability in a microservices architecture, which is a primary use case for the system as outlined in the system documentation.",
+        "Feature": "A new capability or functionality introduced in the Prometheus system, such as server-side metric metadata support or OpenMetrics standard adoption, which extends the monitoring and analysis capabilities of the system.",
+        "Organization": "A business entity or group of users that deploys the Prometheus system for monitoring and alerting, typically managing one or more instances of the system for their IT infrastructure."
+    },
+    {
+        "Version": "Prometheus监控系统的特定版本,可以是长期支持（LTS）版本（提供一年的维护）或常规版本（提供六周的维护）",
+        "Toolchain": "构建和维护Prometheus源代码所需的软件工具集（例如编译器、链接器）,在LTS版本中会保持更新以确保兼容性和安全性",
+        "Update": "应用于Prometheus版本的软件修补或修改（例如错误修复、安全增强）,LTS版本可获得一年的更新支持,而常规版本仅限六周的更新支持"
+    },
+    {
+        "Ecosystem": "Prometheus的生态系统是其开源监控系统及其相关组件（如客户端库、导出器、警报管理器等）和社区资源的集合,用于支持指标收集、存储、查询和警报处理。",
+        "ReleaseCycle": "Prometheus的发布周期定义了软件版本的发布时间表和支持时长,包括每6周发布的常规版本和提供1年漏洞修复与安全更新的长期支持（LTS）版本,确保系统维护和升级路径的可靠性。"
+    },
+    {
+        "Standard": "Prometheus 采用的 OpenMetrics 标准,用于定义指标数据格式和元数据,确保监控系统与工具间的互操作性和数据交换一致性,是其生态系统演进的重要组成部分。"
+    },
+    {
+        "System": "一个开源的监控和告警系统,以时间序列形式收集和存储指标数据,支持多维数据模型和PromQL查询语言,包含服务器、客户端库、导出器、推送网关和告警管理器等核心组件,专为云原生环境中的机器和微服务监控设计。",
+        "Security": "监控系统中的安全特性,通过TLS和认证机制确保HTTP服务端点的通信安全,如路线图中所述,用于增强数据传输安全性。"
+    }
+]

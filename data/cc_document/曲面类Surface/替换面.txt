@@ -1,0 +1,15 @@
+替换面：
+当用户提出替换面时，必须调用“replaceFaces”工具。
+传入参数：
+replaceFacesName：要替换的面特征的标识名，编辑状态时调用
+replaceFaceIds：要替换的面ID数组,可以选取多个面
+targetFaceId：目标面ID
+说明：
+1.被替换的"面"是三维元素(element)，操作会修改原始实体(entity)的拓扑结构，产生新的替换特征(feature)
+2.待替换面必须形成完整闭合环，目标面几何与原始面需保持拓扑兼容
+3.几何替换原理：将原始面几何替换为目标面几何，自动处理相邻面的拓扑连接，保持实体闭合性要求
+4.CrownCAD代码示例： 
+Solid.replaceFaces('替换面特征', {
+    replaceFaceIds: [1, 2, 3],
+    targetFaceId: 4,
+});

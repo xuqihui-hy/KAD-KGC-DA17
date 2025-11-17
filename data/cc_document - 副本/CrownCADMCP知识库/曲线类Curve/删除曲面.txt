@@ -1,0 +1,27 @@
+删除曲面
+当用户提出删除曲面要求时，必须调用 "delete-surface" 工具。
+传入参数：
+deleteSurfaceName：特征的标识名，字符串类型
+deleteFaces：曲面元素 ID组成的数组，ElementType.Face
+说明：
+（1）deleteFaces 需为有效的曲面元素 ID 数组，用于指定要删除的曲面
+（2）接口返回值: 延伸曲面特征信息（KVObject），如deleteSurfaceInfo={'id': 7, 'name': '删除曲面', 'entityId': 63, 'instanceId': ''}，对其中实体ID的访问方式是deleteSurfaceInfo['entityId']
+（3）正确代码示例：
+// 创建圆柱体
+Solid.createCylinder('myCylinder',{
+    positionType: 2,
+    positionPoint: new Point(0, 0, 0),
+    direction: new Direction(),
+    radius: 50,
+    height: 100,
+    heightReverse: 0,
+});
+
+// 获取圆柱体实体ID
+var cylinderEntityId = Query.getEntityIdByFeatureName('myCylinder');
+
+// 获取圆柱体所有面元素
+var faceElements = Query.getElementIdsByElementType(cylinderEntityId,ElementType.Face);
+
+// 删除圆柱体的一个底面（选择一个面）
+var deleteSurfaceInfo = Surface.deleteSurface('deleteBase',[faceElements[0]]); 

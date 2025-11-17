@@ -1,0 +1,20 @@
+创建草图参考线：
+当用户提出在草图中创建参考线要求时，必须调用 "create-reference-line" 工具。
+传入参数：
+startPnt：线的起点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+endPnt：线的终点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+说明：
+（1）startPnt 和 endPnt 必须为草图平面的局部二维坐标，z 轴值必须为 0
+（2）正确代码示例：
+// 1. 创建草图
+Sketch.createSketch('米字格草图', Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 创建水平参考线（横线）
+var horizontalLine = Sketch.createReferenceLine(new Point(-50, 0, 0), new Point(50, 0, 0));
+// 3. 创建垂直参考线（竖线）
+var verticalLine = Sketch.createReferenceLine(new Point(0, -50, 0), new Point(0, 50, 0));
+// 4. 创建左上到右下的斜线
+var diagonalLine1 = Sketch.createReferenceLine(new Point(-35, -35, 0), new Point(35, 35, 0));
+// 5. 创建右上到左下的斜线
+var diagonalLine2 = Sketch.createReferenceLine(new Point(35, -35, 0), new Point(-35, 35, 0));
+// 6. 退出草图
+Sketch.exitSketch();

@@ -1,0 +1,23 @@
+查询特征 ID（通过特征名称）
+当用户提出通过特征名称查询特征 ID 要求时，必须调用 "get-feature-id-by-feature-name" 工具。
+传入参数：
+
+featureIdName：用于接收特征 ID 的变量名，字符串类型
+featureName：特征的标识名，用于查找特征 ID，字符串类型
+说明：
+（1）返回值是特征ID（整数featureId）,而非数组
+（2）正确代码示例：
+// 1. 创建草图（在前视基准面上）
+Sketch.createSketch('myRectangleSketch', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 2. 在草图中绘制矩形（左上角(-10,10,0)到右下角(10,-10,0)）
+Sketch.createRectangle(new Point(-10, 10, 0), new Point(10, -10, 0), 0);
+
+// 3. 退出草图
+Sketch.exitSketch();
+
+// 4. 通过特征名查询特征ID
+var sketchFeatureId = Query.getFeatureIdByFeatureName('myRectangleSketch');
+
+// 5. 输出特征ID
+print(sketchFeatureId);

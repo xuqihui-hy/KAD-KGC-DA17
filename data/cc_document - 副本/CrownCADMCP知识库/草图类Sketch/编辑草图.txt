@@ -1,0 +1,21 @@
+编辑草图：
+当用户提出二次编辑草图要求时，必须调用 "edit-sketch" 工具。
+传入参数：
+sketchName：要编辑的草图名称，字符串类型
+说明：
+（1）sketchName 为草图的名称，需确保草图名称的准确性
+（2）只有完成草图的创建，才能编辑草图。
+（3）编辑草图进行相应操作后，必须接着退出编辑草图
+（4）正确代码示例：
+// 1. 创建草图
+Sketch.createSketch('mySketch', Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 在草图上绘制正方形
+Sketch.createRectangle(new Point(-10, 10, 0), new Point(10, -10, 0), 0);
+// 3. 退出草图
+Sketch.exitSketch();
+// 4. 编辑草图
+Sketch.editSketch('mySketch');
+// 5. 在草图上追加圆形
+var circle1 = Sketch.createCircle(new Point(0, 0, 0), new Point(5, 0, 0), 0);
+// 6. 退出编辑草图
+Sketch.exitEditSketch('mySketch');

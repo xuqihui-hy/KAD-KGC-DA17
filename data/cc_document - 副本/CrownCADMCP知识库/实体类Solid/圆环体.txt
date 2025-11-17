@@ -1,0 +1,17 @@
+创建圆环体：
+当用户提出创建圆环体时，必须调用“create-torus”工具。
+传入参数：
+torusName：特征的标识名
+center：圆环体中心坐标
+direction：选择一条直线或两个点定义圆环体方向
+innerRadius：圆环体内半径
+radius：圆环体外半径
+说明：
+1.方向是圆环体的圆所在平面的法向量
+2.CrownCAD代码示例：
+Solid.createTorus('torus',{
+  center: new Point(),
+  direction: new Direction(),
+  innerRadius: 1,
+  radius: 10,
+});

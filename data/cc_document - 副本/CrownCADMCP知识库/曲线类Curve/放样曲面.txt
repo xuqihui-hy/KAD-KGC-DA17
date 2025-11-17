@@ -1,0 +1,31 @@
+放样曲面
+当用户提出创建放样曲面要求时，必须调用 "loft-surface" 工具。
+传入参数：
+loftSurfaceName：特征的标识名，字符串类型
+profiles：草图轮廓的草图 Id，要选择两个及以上，数组类型
+说明：
+（1）profiles 需为有效的草图轮廓 ID 数组，且数量需为两个及以上，用于定义放样曲面的轮廓
+（2）接口返回值: 放样曲面特征信息（KVObject），如loftSurfaceInfo={'id': 7, 'name': '放样曲面', 'entityId': 63, 'instanceId': ''}，对实体 ID 的访问方式是loftSurfaceInfo['entityId']
+（3）正确代码示例：
+// 1. 在XY平面创建草图圆
+Sketch.createSketch('圆草图', Query.getEntityIdByFeatureName('前视基准面'));
+var circle1 = Sketch.createCircle(new Point(0, 0, 0), new Point(50, 0, 0), 0);
+Sketch.exitSketch();
+
+// 2. 创建平行基准面（距离XY平面100mm）
+Datum.createPlaneByThreePoints('平行基准面', {
+    threePnts: [new Point(0, 0, 100), new Point(1, 0, 100), new Point(0, 1, 100)],
+    invertNormal: 0
+});
+
+// 3. 在新基准面上创建矩形草图
+Sketch.createSketch('矩形草图', Query.getEntityIdByFeatureName('平行基准面'));
+Sketch.createRectangle(new Point(-60, -40, 0), new Point(60, 40, 0), 0);
+Sketch.exitSketch();
+
+// 4. 创建放样曲面连接两个草图
+var circleProfile = Query.getEntityIdByFeatureName('圆草图');
+var rectProfile = Query.getEntityIdByFeatureName('矩形草图');
+var loftSuefaceInfo = Surface.loftSurface('放样曲面', {
+    profiles: [circleProfile, rectProfile]
+});

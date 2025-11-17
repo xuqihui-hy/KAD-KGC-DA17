@@ -1,0 +1,35 @@
+填充曲面
+当用户提出创建填充曲面要求时，必须调用 "fill-surface" 工具。
+传入参数：
+fillSurfaceName：特征的标识名，字符串类型
+boundaryCurveIds：边界曲线 Id，ElementType.Edge，数组类型
+说明：
+（1）boundaryCurveIds 需为有效的边界曲线 ID 数组，且曲线类型为 Edge
+（2）填充曲面将基于指定的边界曲线创建一个封闭的曲面
+（3）接口返回值: 填充曲面特征信息（KVObject），如boundarySurfaceInfo={'id': 7, 'name': '边界曲面', 'entityId': 63, 'instanceId': ''}，访问方式是boundarySurfaceInfo['entityId']
+（4）正确代码示例：
+Sketch.createSketch('Sketch1', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 1. 创建草图圆
+var circle1 = Sketch.createCircle(new Point(0, 0, 0), new Point(50, 0, 0), 0);
+Sketch.exitSketch();
+
+// 2. 拉伸曲面
+var extrudeSurfaceInfo = Surface.extrudeSurface('extrudedSurface1', {
+  curveIds: [circle1],
+  height1: 100,
+  reverse: 0
+});
+
+// 3. 获取拉伸曲面的实体ID
+var surfaceEntity = Query.getEntityIdByFeatureName('extrudedSurface1');
+
+// 4. 获取曲面的边线元素
+var edgeElements = Query.getElementIdsByElementType(surfaceEntity, ElementType.Edge);
+
+// 5. 选择其中一个底面边线进行填充
+// 我们选择第一条边线
+var selectedEdge = edgeElements[0]; 
+var fillSurfaceInfo = Surface.fillSurface('filledSurface1', {
+  boundaryCurveIds: [selectedEdge]
+});

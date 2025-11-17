@@ -1,0 +1,12 @@
+创建草图圆弧（通过圆心、圆弧起始点和结束点创建）
+当用户提及创建草图圆弧时，必须调用"create-sketch-arc-by-center"工具。
+传入参数：
+centerPnt: 圆心点坐标(点所在草图平面的局部二维坐标,z轴必须为0)
+startPnt: 圆弧起始点坐标(点所在草图平面的局部二维坐标,z轴必须为0)
+endPnt: 圆弧结束点坐标(点所在草图平面的局部二维坐标,z轴必须为0)
+elementVariableName: 用于接收接口返回值的变量名称
+说明：
+示例代码：
+Sketch.createSketch('sketchIndex', 8); 
+Sketch.createArcByCenter(new Point(0,0,0), new Point(10,0,0), new Point(0,10,0));
+Sketch.exitSketch();

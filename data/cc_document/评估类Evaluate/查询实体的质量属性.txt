@@ -1,0 +1,10 @@
+查询实体的质量属性
+当用户提出打检查碰撞时，必须调用"get-entity-mass-properties"工具。
+传入参数：
+entityId：被查询的实体的Id。
+说明：
+（1）如不知道实体的entityId可通过实体的名字进行查询，语句是
+Query.getEntityIdByFeatureName('featureName'); //featureName是被查询实体的名称
+（3）完整示例代码，必须严格按照以下格式：
+var entityId = entityId;
+print(Evaluate. getEntityMassProperties(entityId));

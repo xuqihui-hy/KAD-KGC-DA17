@@ -1,0 +1,12 @@
+查询边的两个端点
+当用户提出查询边的两个端点时，必须调用"getVIdByEId"工具。
+传入参数：
+edgeId: 边的ID
+elementIdVariable: 用于接收接口返回值的变量名称
+1.查询边的两个端点之前必须保证边已经创建。
+2.CrownCAD代码示例：
+完整示例代码，必须严格按照以下格式：
+var VertexIdByEdge101 = Query.getVertexIdByEdgeId(101);
+3.查询结果：
+若print(VertexIdByEdge101);将得到以下结果（返回端点的ID数组）：
+[58, 72]

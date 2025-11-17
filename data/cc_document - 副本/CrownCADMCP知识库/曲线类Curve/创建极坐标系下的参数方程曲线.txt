@@ -1,0 +1,23 @@
+创建笛卡尔坐标系下的参数方程曲线：
+传入参数：
+equation1：sin(t)-t*cos(t)'的方程，自变量为t，因变量为极径
+equation2：形如'cos(t)-t*sin(t)'的方程，自变量为t，因变量为极角
+startValue：t的起始值
+endValue：t的终止值
+说明：
+（1）方程曲线需在草图上进行创建
+（2）正确代码示例：
+server.tool(
+  "create-parametric-equation-curve-in-polar-coordinate",
+  "Crown Scripts脚本命令：在草图上创建极坐标系下的参数方程曲线",
+  {
+    equation1: z.string().describe("形如'sin(t)-t*cos(t)'的方程，自变量为t，因变量为极径"),
+    equation2: z.string().describe("形如'cos(t)-t*sin(t)'的方程，自变量为t，因变量为极角"),
+    startValue: z.number().describe("t的起始值"),
+    endValue: z.number().describe("t的终止值"),
+  }
+  , async({ equation1, equation2, startValue, endValue }) => {
+    const equationCurve = await createParametricEquationCurveInPolarCoordinate(equation1, equation2, startValue, endValue);
+    return equationCurve;
+  }
+)

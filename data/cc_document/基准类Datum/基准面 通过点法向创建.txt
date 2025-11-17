@@ -1,0 +1,16 @@
+基准面 通过点法向创建
+当用户提出通过点法向创建基准面时，必须调用"create-plane-by-point-normal"工具。
+传入参数：
+datumPlaneName：基准面特征的标识名
+planeAxis：轴
+planePnt：平面上一点
+invertNormal：是否翻转法向，0为不翻转，1为翻转
+reverse：是否反向，0为不反向，1为反向
+说明：
+CrownCAD代码示例：
+Datum.createPlaneByPointNormal('法向基准面',{
+  planeAxis: new Axis(new Point(0,0,0), new Point(0,0,1)),
+  planePnt: new Point(0, 0, 0),
+  invertNormal: 0,
+  reverse: 0
+});

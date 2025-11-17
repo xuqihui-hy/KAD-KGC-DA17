@@ -1,0 +1,36 @@
+边界曲面
+当用户提出创建边界曲面要求时，必须调用 "boundary-surface" 工具。
+传入参数：
+boundarySurfaceName：特征的标识名，字符串类型
+selectMode：创建类型，数值类型，0 表示循环，1 表示网格
+primaryCurveIds：边界的曲线 id，数组类型
+说明：
+（1）selectMode 参数用于指定边界曲面的创建模式，0 对应循环模式，1 对应网格模式
+（2）primaryCurveIds 需为有效的曲线 ID 数组，作为边界曲面的边界曲线
+（3）接口返回值: 边界曲面特征信息（KVObject），如boundarySurfaceInfo={'id': 7, 'name': '边界曲面', 'entityId': 63, 'instanceId': ''}，访问方式是boundarySurfaceInfo['entityId']
+（4）正确代码示例：
+// 1. 在前视基准面(XY平面)创建第一个圆
+Sketch.createSketch('Sketch1', Query.getEntityIdByFeatureName('前视基准面'));
+var circle1 = Sketch.createCircle(new Point(0, 0, 0), new Point(50, 0, 0), 0);
+Sketch.exitSketch();
+
+// 2. 创建与第一个基准面平行的新基准面(偏移100mm)
+Datum.createPlaneByThreePoints('Plane1', {
+    threePnts: [new Point(0, 0, 100), new Point(1, 0, 100), new Point(0, 1, 100)],
+    invertNormal: 0
+});
+
+// 3. 在新基准面上创建第二个圆(半径30mm)
+Sketch.createSketch('Sketch2', Query.getEntityIdByFeatureName('Plane1'));
+var circle2 = Sketch.createCircle(new Point(0, 0, 0), new Point(30, 0, 0), 0);
+Sketch.exitSketch();
+
+// 4. 获取两个圆的实体ID用于边界曲面
+var circle1Entity = Query.getEntityIdByFeatureName('Sketch1');
+var circle2Entity = Query.getEntityIdByFeatureName('Sketch2');
+
+// 5. 创建边界曲面连接两个圆
+var boundarySuefaceInfo=Surface.boundarySurface('BoundarySurface1', {
+    selectMode: 0,
+    primaryCurveIds: [circle1Entity, circle2Entity]
+});

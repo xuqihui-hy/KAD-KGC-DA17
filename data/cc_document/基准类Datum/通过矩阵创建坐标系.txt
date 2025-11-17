@@ -1,0 +1,19 @@
+通过矩阵创建坐标系：
+当用户提出通过Matrix4矩阵创建坐标系时，必须调用“createCoordinateSystemByTrendsMatrix”工具。
+传入参数：
+matrix：Matrix4矩阵
+xReverse：是否反向显示x轴,1：反向显示，0：不反向显示
+yReverse：是否反向显示y轴,1：反向显示，0：不反向显示
+zReverse：是否反向显示z轴,1：反向显示，0：不反向显示
+说明：
+1.传入的矩阵为4x4的矩阵，以列优先的顺序按一维数组传入，
+如：[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+2.矩阵必须是有效的坐标变换矩阵
+3.矩阵前3列表示X/Y/Z轴的方向向量,第4列表示坐标系原点位置,典型形式：[Xx,Xy,Xz,0, Yx,Yy,Yz,0, Zx,Zy,Zz,0, Ox,Oy,Oz,1]
+4.CrownCAD代码示例：
+Datum.createCoordinateSystemByTrendsMatrix('coordinateSystem', {
+    matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    xReverse: 0,
+    yReverse: 0,
+    zReverse: 0,
+});

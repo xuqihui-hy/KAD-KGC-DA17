@@ -1,0 +1,21 @@
+三点创建坐标系：
+当用户提出通过三个点坐标，创建坐标系时，必须调用“createCoordinateSystemByThreePoint”工具。
+传入参数：
+originPoint：坐标系原点
+xPoint：x轴方向上的一个点
+yPoint：y轴方向上的一个点
+xReverse：是否反向显示x轴，1：反向显示，0：不反向显示
+yReverse：是否反向显示y轴，1：反向显示，0：不反向显示
+zReverse：是否反向显示z轴，1：反向显示，0：不反向显示
+说明：
+1.三点必须不共线才能有效确定坐标系
+2.Z轴方向由X轴和Y轴按右手定则自动确定
+3.CrownCAD代码示例：
+ Datum.createCoordinateSystemByThreePoint('coordinateSystem',{
+  originPoint: new Point(0, 0, 0),
+  xPoint: new Point(10, 0, 0),
+  yPoint: new Point(0, 10, 0),
+  xReverse: 0,
+  yReverse: 0,
+  zReverse: 0,
+});

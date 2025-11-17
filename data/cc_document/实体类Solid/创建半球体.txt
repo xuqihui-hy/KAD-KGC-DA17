@@ -1,0 +1,37 @@
+创建半球体
+当用户提出创建半球体时，必须调用"create-hemiSphere"工具。
+传入参数：
+sphereName: 半球体名称
+radius: 半球体半径
+center: 半球体中心点坐标
+说明：
+1.在创建多个半球体或者场景中有多个实体时，应该结合半球体半径、中心点坐标等参数来确定合适的位置。
+2.半球体底面法向固定沿Z轴正方向
+3.CrownCAD代码示例：
+  var x0 = 0;
+  var y0 = 0;
+  var z0 = 0;
+  var radius = 5;
+//球体
+var sphere = Solid.createSphere('sphere',{
+  center: new Point(x0,y0,z0),
+  radius: radius,
+});
+//正方体
+var box = Solid.createBox('box',{
+  positionType: 0,//底面为中心
+  positionPoint: new Point(x0,y0,z0),//底面中心
+  length: 2*radius,
+  width: 2*radius,
+  height: 2*radius,
+  lengthReverse: 0,
+  widthReverse: 0,
+  heightReverse: 0,
+  direction: new Direction(),
+});
+//布尔运算
+Solid.booleanSubtract('boolean',{
+  entityBs: [box['entityId']],
+  entityA: sphere['entityId'] ,
+  keep: 0,
+});

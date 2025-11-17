@@ -1,0 +1,9 @@
+//查询目标实体中特定类型的元素，可以查询目标实体中的边，也可以查询目标实体中的面，
+//如果查询边使则elementType为Edge，如果要查询面就是用Face
+//比如如果你需要查询“长方体1”的边元素的id，
+//你可以首先var tmp = Query.getEntityIdByFeatureName('长方体1'));
+//然后var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Edge)，此时tmp2就是长方体1的所有边元素的id，然后挑选之，
+//其中对于长方体，查询结果的0-3是从正对着前视基准面视角看的，长方体后面的面的四条边，4-7是从前视基准面看的，前面的面的四条边，8-11是其余的侧面4条边
+//如果是面元素就改为var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Face)
+//其中对于长方体，分别为从正对着前视基准面的视角看到的[后面，前面，下面，上面，右面，左面]
+//查询目标实体中特定类型的元素//已测试//失效？

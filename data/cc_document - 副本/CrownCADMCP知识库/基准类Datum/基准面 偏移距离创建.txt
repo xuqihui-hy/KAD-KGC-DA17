@@ -1,0 +1,19 @@
+基准面 偏移距离创建
+当用户提出偏移距离创建基准面时，必须调用"create-plane-by-distance"功能。
+传入参数：
+datumPlaneName：基准面特征的标识名
+planeId：参考面的ID（通过Query.getEntityIdByFeatureName(' ')获取）
+paralDis：平行偏移距离
+invertNormal：是否翻转法向，0为不翻转，1为翻转
+extensionToObjId：延伸到对象的ID（默认为0不延伸）
+reverse：是否反向，0为不反向，1为反向
+说明：
+完整示例代码（针对前视基准面）：
+Datum.createPlaneByDistance('偏移基准面', {
+  planeId: Query.getEntityIdByFeatureName('前视基准面'), // 动态获取前视基准面ID
+  paralDis: 10,  // 偏移距离10mm
+  invertNormal: 0,  // 不翻转法向
+  extensionToObjId: 0,  // 不延伸到对象
+  reverse: 0  // 不反向
+});
+

@@ -1,0 +1,15 @@
+创建正多边形
+当用户提出创建正多边形时，必须调用"create-regularpolygon"工具。
+传入参数：
+centerPnt：辅助圆心点坐标
+startPnt：辅助圆起点点坐标
+edgeNum：多边形边数，整形，取值范围为3-64
+mode：0 = 内接模式（默认），1 = 外切模式
+CrownCAD代码示例：
+// 1. 创建草图
+Sketch.createSketch('ChamferDemo', 
+  Query.getEntityIdByFeatureName('前视基准面'));
+//2.创建正多边形
+Sketch.createRegularPolygon(new Point(0,0,0),new Point(10,20,0),6,0);
+// 3. 退出草图
+Sketch.exitSketch();

@@ -1,0 +1,30 @@
+查询射线是否与实体相交
+当用户提出查询射线是否与实体相交时，必须调用"getElementDirectionIntersect"工具。
+传入参数：
+Pointstart: 射线的起始点
+Pointend: 射线的第二个点
+entityName: 实体名称
+elementIdVariable: 用于接收接口返回值的变量名称
+1.查询射线是否与实体相交之前必须保证实体已经创建，射线所需的点（Pointstart，Pointend）已经创建。
+2.CrownCAD代码示例：
+完整示例代码，必须严格按照以下格式：
+// Create a box named 'myBox'
+Solid.createBox('myBox', {
+    positionType: 0,
+    positionPoint: new Point(0, 0, 0),
+    length: 20,
+    width: 20,
+    height: 20
+});
+// Perform ray intersection query
+var intersectResults = Query.getElementIntersect({
+    type: 0,
+    point: new Point(-30, 0, 0),
+    direction: new Direction(new Point(-30, 0, 0),new Point(0, 0, 0)),
+    entityId: Query.getEntityIdByFeatureName('myBox'),
+    includeHide: 0,
+    instanceId: ''
+});
+3.查询结果：
+若print(intersectResults);将得到以下结果：
+{'Intersect': [{'Type': 19, 'EntId': 189, 'EleId': 183, 'Dist': 40.0, 'InsId': ''}, {'Type': 19, 'EntId': 189, 'EleId': 188, 'Dist': 20.0, 'InsId': ''}, {'Type': 20, 'EntId': 189, 'EleId': 59, 'Dist': 40.0, 'InsId': ''}, {'Type': 20, 'EntId': 189, 'EleId': 63, 'Dist': 20.0, 'InsId': ''}]}

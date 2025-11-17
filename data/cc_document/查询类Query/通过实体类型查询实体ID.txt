@@ -1,0 +1,36 @@
+通过实体类型查询实体 ID
+当用户提出通过实体类型查询实体 ID 要求时，必须调用 "get-entity-id-by-type" 工具。
+传入参数：
+entityId：用于接收实体 ID 的变量名，字符串类型
+entityType：实体的类型，允许类型有：EntityType.(Solid|Sketch|Surface|Curve|DatumPlane|DatumLine)，注意格式，不需要加引号，字符串类型
+instanceId：实例的 Id，装配使用时需要的参数，字符串类型，可选
+说明：
+（1）entityType 参数格式为 EntityType. 实体类型，不需要加引号，如EntityType.Surface
+（2）instanceId 参数在装配环境中使用
+（3）接口返回值: Entities (List)，如果要获取某个entityId，需要添加下标进行访问，如surfaceId[0]
+（4）正确代码示例：
+// 1. 创建草图并在前视基准面绘制圆
+Sketch.createSketch('圆草图', Query.getEntityIdByFeatureName('前视基准面'));
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(10, 0, 0), 0);
+Sketch.exitSketch();
+
+// 2. 拉伸曲面
+var extrudeSurfaceInfo = Surface.extrudeSurface('拉伸曲面', {
+  curveIds: [circleId],
+  height1: 20,
+  reverse: 0
+});
+
+// 3. 创建球体
+Solid.createSphere('球体', {
+  center: new Point(30, 0, 0),
+  radius: 15
+});
+
+// 4. 查询实体ID
+var surfaceId = Query.getEntityIdsByEntityType(EntityType.Surface);
+var sphereId = Query.getEntityIdsByEntityType(EntityType.Solid);
+
+// 5. 输出结果
+print("拉伸曲面的实体ID: " + surfaceId[0]);
+print("球体的实体ID: " + sphereId[0]);

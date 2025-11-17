@@ -1,0 +1,48 @@
+创建草图半圆
+当用户提及创建草图半圆时，必须调用"create-semicircle"工具。
+传入参数：
+centerPnt: 半圆圆心
+circlePnt: 半圆上一点
+plane: 半圆所在平面。前视/上视/右视基准面，默认值为前视基准面
+示例代码：
+@ui {
+  @input('圆心X坐标', bind = 'x0', default = 0);
+  @input('圆心Y坐标', bind = 'y0', default = 0);
+  @input('圆心Z坐标', bind = 'z0', default = 0);
+  @input('圆弧上一点X坐标', bind = 'x1', default = 5);
+  @input('圆弧上一点Y坐标', bind = 'y1', default = 0);
+  @input('圆弧上一点Z坐标', bind = 'z1', default = 0);
+  @input_string(name='基准面', bind='plane', default='前视基准面');
+}
+// 根据选择的基准面调整坐标系
+if(plane == '前视基准面'){
+  z0 = 0;
+  z1 = 0;
+  // 草图投影在XY平面
+}else if (plane == '上视基准面') {
+  y0 = 0;
+  y1 = 0;
+  // 草图投影在XZ平面
+}else if (plane == '右视基准面') {
+  x0 = 0;
+  x1 = 0;
+  // 草图投影在YZ平面
+}
+
+var p0 = new Point(x0, y0, z0);  // 圆心
+var p1 = new Point(x1, y1, z1);  // 圆弧上一点
+var p2 = new Point(2*x0 - x1, 2*y0 - y1, 2*z0 - z1); // 计算对称点
+
+// 创建草图
+var sketch1 = Sketch.createSketch('FilletCurve', Query.getEntityIdByFeatureName(plane));
+
+Sketch.createCircle(new Point(0,0,0), new Point(10,10,10));
+
+// 创建半圆（通过圆心、起始点和终止点）
+Sketch.createArcByCenter(p0, p1, p2, 0);  // 创建圆弧
+
+// 连接两点，形成半圆的边界
+Sketch.createLine(p1, p2);  // 连接圆弧起始点和终点
+
+// 退出草图
+Sketch.exitSketch();

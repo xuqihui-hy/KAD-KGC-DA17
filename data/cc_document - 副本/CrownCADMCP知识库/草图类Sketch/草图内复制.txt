@@ -1,0 +1,23 @@
+草图内复制
+当用户提出草图内复制时，必须调用"create-chamfercurve-byangle"工具。
+传入参数：
+elementIds：镜像元素 Id 数组
+startPnt：相对起始点
+endPnt：相对终点
+说明：
+（1）要复制的元素必须在草图内创建，若没有则必须调用创建草图工具新建草图，并创建需要复制的元素。
+（2）调用镜像元素id数组时，使用var类型定义元素，直接使用变量名称即可获取id
+（3)  示例代码：
+// 1. 创建草图
+Sketch.createSketch('CopyDemo', Query.getEntityIdByFeatureName('前视基准面'));
+// 2. 创建原始直线
+var line1 = Sketch.createLine(new Point(0, 0, 0), new Point(30, 0, 0), 0);
+var line2 = Sketch.createLine(new Point(0, 0, 0), new Point(0, 20, 0), 0);
+// 3. 复制元素
+Sketch.copyElements(
+  [line1, line2],
+  new Point(0, 0, 0),
+  new Point(10, 10, 0)
+);
+// 4. 退出草图
+Sketch.exitSketch();

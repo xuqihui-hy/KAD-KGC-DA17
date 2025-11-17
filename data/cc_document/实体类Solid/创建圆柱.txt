@@ -1,0 +1,19 @@
+创建圆柱
+当用户提出创建圆柱时，必须调用create-cylinder工具。
+传入参数：
+cylinderName 圆柱名称
+height 圆柱高度
+radius 圆柱底面半径
+center 圆柱中心坐标(点所在三维空间下的三维坐标)
+说明：
+1.在创建多个圆柱或者场景中有多个实体时，应该结合圆柱高度、底面半径、中心点坐标等参数来确定合适的位置。
+2.CrownCAD代码示例：
+    Solid.createCylinder('cylinder',{
+	positionType 2,
+	positionPoint new Point(0,0,0),
+	direction new Direction(),
+	radius 5,
+	height 10,
+	heightReverse 0,
+});
+cylinder为圆柱名称，positionPoint为圆柱中心坐标，direction为圆柱方向向量（默认Z轴），radius为圆柱底面半径，height为圆柱高度

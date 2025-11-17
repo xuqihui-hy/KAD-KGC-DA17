@@ -1,0 +1,29 @@
+拉伸曲面
+当用户提出拉伸曲面要求时，必须调用 "extrude-surface" 工具。
+传入参数：
+extrudeSurfaceName：特征的标识名，编辑状态时调用，字符串类型
+curveIds：要进行拉伸曲面的草图元素的 elementId 数组，数组类型
+height1：拉伸的深度，数值类型，可选
+reverse：是否反向，0 表示不反向，1 表示反向，数值类型
+说明：
+（1）curveIds 需为有效的草图元素 elementId 数组，确保拉伸操作有明确的基础曲线
+（2）height1 若未指定，可能影响拉伸深度的设定，需根据实际需求传入合理数值
+（3）接口返回值: 拉伸曲面特征信息（KVObject），如extrudeSurfaceInfo={'id': 7, 'name': 'ExtrudedSurface', 'entityId': 63, 'instanceId': ''}，访问方式是extrudeSurfaceInfo['entityId']
+（4）正确代码示例：
+/ ====== 1. 创建草图圆 ======
+// 在前视基准面创建草图
+Sketch.createSketch('CircleSketch', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 创建圆心在(0,0,0)，半径为10的圆
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(10, 0, 0), 0);
+
+// 退出草图
+Sketch.exitSketch();
+
+// ====== 2. 拉伸曲面 ======
+// 拉伸草图形成曲面（高度20mm）
+var extrudeSurfaceInfo = Surface.extrudeSurface('ExtrudedSurface', {
+  curveIds: [circleId],
+  height1: 20,
+  reverse: 0
+});

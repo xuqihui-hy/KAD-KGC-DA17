@@ -1,0 +1,21 @@
+创建笛卡尔坐标系下的显式方程曲线：
+传入参数：
+equation：形如'2*cos(t)'的方程，自变量为t指代极角，因变量为极径,若要表示单位圆可以写成'1+t-t
+startValue：t的起始值
+endValue：t的终止值
+说明：
+（1）方程曲线需在草图上进行创建
+（2）正确代码示例：
+sserver.tool(
+  "create-explicit-equation-curve-in-polar-coordinate",
+  "Crown Scripts脚本命令：在草图上创建极坐标系下的显示方程曲线",
+  {
+    equation: z.string().describe("形如'2*cos(t)'的方程，自变量为t指代极角，因变量为极径,若要表示单位圆可以写成'1+t-t'"),
+    startValue: z.number().describe("t的起始值"),
+    endValue: z.number().describe("t的终止值"),
+  }
+  , async({ equation, startValue, endValue }) => {
+    const equationCurve = await createExplicitEquationCurveInPolarCoordinate(equation, startValue, endValue);
+    return equationCurve;
+  }
+)

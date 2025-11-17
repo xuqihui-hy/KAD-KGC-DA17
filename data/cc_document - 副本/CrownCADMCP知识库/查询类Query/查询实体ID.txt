@@ -1,0 +1,19 @@
+查询实体 ID（通过特征名称）
+当用户提出通过特征名称查询实体 ID 要求时，必须调用 "get-entity-id-by-feature-name" 工具。
+传入参数：
+entityIdName：用于接收实体 ID 的变量名，字符串类型
+featureName：特征的标识名，用于查找实体 ID，字符串类型
+说明：
+（1）返回值是单个的entityId，而非数组
+（2）正确代码示例：
+// 创建球体
+Solid.createSphere('mySphere',{
+    center: new Point(0, 0, 0),
+    radius: 10,
+});
+
+// 查询实体ID
+var entityId = Query.getEntityIdByFeatureName('mySphere');
+
+// 输出实体ID
+print('球体mySphere的实体ID是：' + entityId);

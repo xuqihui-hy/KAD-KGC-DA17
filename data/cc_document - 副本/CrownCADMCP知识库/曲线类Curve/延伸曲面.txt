@@ -1,0 +1,34 @@
+延伸曲面
+当用户提出延伸曲面要求时，必须调用 "extend-surface" 工具。
+传入参数：
+extendSurfaceName：特征的标识名，字符串类型
+extendSrfId：待延伸曲面元素 id，字符串类型
+extendBoundName：延伸边界元素 Id，类型为数组且 ElementType 为 Edge，字符串类型
+length：延伸长度，数值类型
+说明：
+（1）extendSrfId 为需要进行延伸操作的曲面元素 ID，extendBoundName 为延伸的边界元素 ID
+（2）length 参数指定曲面延伸的长度值，需为合理的数值
+（3）接口返回值: 延伸曲面特征信息（KVObject），如extendSurfaceInfo={'id': 7, 'name': '延伸曲面', 'entityId': 63, 'instanceId': ''}，对其中元素访问方式是extendSurfaceInfo['entityId']
+（4）正确代码示例：
+// 创建草图（在前视基准面上）
+Sketch.createSketch('sketch1', Query.getEntityIdByFeatureName('前视基准面'));
+// 创建圆形（圆心(0,0,0)，半径50mm）
+var circleVar = Sketch.createCircle(new Point(0, 0, 0), new Point(50, 0, 0), 0);
+// 退出草图
+Sketch.exitSketch();
+// 拉伸曲面（注意curveIds参数需要传入数组）
+var extrudeSurfaceInfo = Surface.extrudeSurface('extrude1', {
+  curveIds: [circleVar],  // 传入之前创建的圆形elementId
+  height1: 100,
+  reverse: 0
+});
+var extrudeEntityId = extrudeSurfaceInfo['entityId'];  // 获取拉伸曲面的实体ID
+// 获取曲面边界元素ID（Edge类型）
+var edgeElements = Query.getElementIdsByElementType(extrudeEntityId, ElementType.Edge);
+// 延伸曲面（使用第一个边界边进行延伸）
+var extendSurfaceInfo = Surface.extendSurface('extend1', {
+  extendType: 1,
+  extendSrfIds: [extrudeEntityId],
+  extendBoundIds: [edgeElements[0]],  // 使用第一个边界边
+  length: 50
+});

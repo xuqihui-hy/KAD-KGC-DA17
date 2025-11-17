@@ -1,0 +1,16 @@
+创建草图
+当用户提及创建草图时，必须调用"create-sketch"工具。
+传入参数：
+sketchName: 草图名称
+planeName: 基准面名称，默认有三个过原点(0,0,0)的基础基准面：XY平面、YZ平面、XZ平面。此参数只允许传递XY平面、YZ平面、XZ平面、自定义创建的基准面名称（前视基准面、右视基准面、上视基准面也允许）
+说明：
+（1）以下是正确的代码示例，第二个参数是通过基准面名称获取到的elementId，基准面的名称只能为前视基准面、右视基准面、上视基准面，或者上文已经自定义创建的基准面名称。
+Sketch.createSketch('sketch', Query.getEntityIdByFeatureName ('前视基准面'));  
+（2）创建草图之后必须调用"exit-sketch"退出草图工具，以退出草图。在检查完整的上下文脚本时应该检查创建与退出是否闭环。
+完整的脚本示例：
+// 创建草图
+Sketch.createSketch('sketch', Query.getEntityIdByFeatureName ('前视基准面'));  
+//相关草图操作
+//...
+// 退出草图
+Sketch.exitSketch();

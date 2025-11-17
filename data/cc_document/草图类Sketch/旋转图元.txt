@@ -1,0 +1,25 @@
+旋转图元：
+当用户提出设旋转要求时，必须调用"create-sketch-rotate-elements"工具。
+传入参数：
+elementIds：旋转元素Id数组
+centerPnt：旋转中心点
+angle：旋转角度
+说明：
+（1）正确代码示例：
+//省略部分代码
+//。。。
+比如上文已经创建了一条曲线，需要进行旋转
+//旋转图元
+server.tool(
+  "create-sketch-rotate-elements",
+  "Crown Scripts脚本命令：在草图上旋转图元",
+  {
+    elementIds: z.array(z.number()).describe("旋转元素Id数组"),
+    centerPnt: PointSchema.describe("旋转中心点"),
+    angle: z.number().describe("旋转角度"),
+  }
+  , async({ elementIds, centerPnt, angle }) => {
+    const rotate = await createSketchRotateElements(elementIds, centerPnt, angle);
+    return rotate;
+  }
+)

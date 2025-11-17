@@ -1,0 +1,43 @@
+分割实体
+当用户提出分割实体时，必须调用"cut-split"工具。
+传入参数：
+cutName: 分割下来的实体名称
+solidName: 被分割的实体名称
+surfaceName: 用于分割实体的面名称，必须与被分割的实体有重叠部分，如过实体中点等
+说明：
+1.分割之前必须保证分割面已经创建，若没有则必须调用创建基准面工具新建分割面。
+2.分割面必须与被分割的实体有重叠部分。
+3.CrownCAD代码示例：
+（1）若在调用此接口之前已定义过被分割的实体，并将实体名称传入。
+如存在Solid.createBox('Box', {
+  positionType: 0,
+  positionPoint: new Point(0, 0, 0),
+  length: 100,
+  width: 50,
+  height: 30
+});
+说明已经定义了实体Box，不用额外创建。将实体名称Box作为参数solidName的值传入。
+（2）若在调用此接口之前没有定义过被分割的实体，则需要先调用创建实体工具新建一简单实体，
+如：Solid.createBox('Box1', {
+  positionType: 0,
+  positionPoint: new Point(0, 0, 0),
+  length: 100,
+  width: 50,
+  height: 30
+});
+并将实体名称Box1作为参数solidName的值传入。
+（3）若在调用此接口之前没有定义过分割面，则需要先调用创建基准面工具新建分割面，
+如：Datum.createPlaneByThreePoints('SplitPlane', {
+  threePnts: [
+    new Point(0, 0, 15),   
+    new Point(0, 50, 15),  
+    new Point(100, 0, 15) 
+  ],
+  invertNormal: 0,
+});
+并将分割面名称SplitPlane作为参数surfaceName的值传入。
+（4）完整示例代码，必须严格按照以下格式：
+Solid.cutSplit('cutName', {
+  solidId: Query.getEntityIdByFeatureName('Box1'),
+  cutSurfaceId: Query.getEntityIdByFeatureName('SplitPlane'),
+});

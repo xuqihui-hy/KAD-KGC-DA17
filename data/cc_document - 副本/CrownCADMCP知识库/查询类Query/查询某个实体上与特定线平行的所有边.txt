@@ -1,0 +1,16 @@
+查询某个实体上与特定线平行的所有边
+当用户提出查询某个实体上与特定线平行的所有边时，必须调用"getParaEdgeIdsByEdgeId"工具。
+传入参数：
+entityName: 实体名称
+edgeId: 特定线的ID
+elementIdVariable: 用于接收接口返回值的变量名称
+1.查询某个实体上与特定线平行的所有边之前必须保证实体已经创建，特定线已经创建。
+2.CrownCAD代码示例：
+完整示例代码，必须严格按照以下格式：
+var parallelEdges = Query.getParallelEdgeIdsByEdgeId(
+  Query.getEntityIdByFeatureName('拉伸曲面1'),
+  66
+);
+3.查询结果：
+若print(parallelEdges);将得到以下结果（返回边的ID数组）：
+[57, 61, 71]

@@ -1,0 +1,40 @@
+平面区域
+当用户提出创建平面区域要求时，必须调用 "plane-surface" 工具。
+传入参数：
+planeSurfaceName：特征的标识名，字符串类型
+boundingEntities：边界曲线或草图 Id，需为数组形式，数组类型
+说明：
+（1）boundingEntities 需为有效的边界曲线或草图元素 ID 数组，用于定义平面区域的边界
+（2）boundingEntities 数组只能包含一个边线元素ID，保证闭合，即长度为1的数组。
+（3）接口返回值: 延伸曲面特征信息（KVObject），如planeSurfaceInfo={'id': 7, 'name': '平面区域', 'entityId': 63, 'instanceId': ''}，对其中元素访问方式是planeSurfaceInfo['entityId']
+
+（4）正确代码示例：
+// ====== 1. 创建草图圆 ======
+// 在XY平面创建草图（前视基准面）
+Sketch.createSketch('CircleSketch', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 创建圆心在(0,0,0)，半径为10的圆（z坐标必须为0）
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(10, 0, 0), 0);
+
+// 退出草图
+Sketch.exitSketch();
+
+// ====== 2. 拉伸曲面 ======
+// 拉伸草图形成曲面（高度20mm）
+var extrudeSurfaceInfo = Surface.extrudeSurface('ExtrudedSurface', {
+  curveIds: [circleId],
+  height1: 20,
+  reverse: 0
+});
+
+// 获取曲面实体ID
+var entityId = Query.getEntityIdByFeatureName('ExtrudedSurface');
+
+// ====== 3. 获取底面边线 ======
+// 获取曲面的边线元素（选择第一条边线）
+var edgeElements = Query.getElementIdsByElementType(entityId, ElementType.Edge);
+var bottomEdge = edgeElements[0]; 
+
+// ====== 4. 创建平面区域 ======
+// 用边线创建平面区域封闭底面
+var planeSurfaceInfo = Surface.planeSurface('BottomSurface', [bottomEdge]);

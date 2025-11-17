@@ -1,0 +1,49 @@
+延展曲面
+当用户提出延展曲面要求时，必须调用 "radiate-surface" 工具。
+传入参数：
+featureName：特征的标识名，字符串类型
+directionFaceId：延展方向面 Id（enityId），需要是一个平面，元素变量类型
+radiateLines：要延展的边线元素 Id 组成的数组，数组类型
+length：延展的长度，数值类型，可选
+reverse：是否反向延展，数值类型，可选，默认值为 1（0：反向，1：不反向）
+说明：
+（1）directionFaceId 需为平面的 entityId，radiateLines 为有效的边线元素 Id 数组；length 若指定，需为合理数值
+（2）接口返回值：延展曲面特征信息（KVObject），如 radiateSurfaceInfo={'id': 9, 'name': ' 延展曲面 ', 'entityId': 65, 'instanceId': ''}，对实体 ID 的访问方式是 radiateSurfaceInfo ['entityId']
+（3）正确代码示例：
+// ====== 1. 创建草图圆 ======
+// 在前视基准面创建草图
+Sketch.createSketch('CircleSketch', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 创建圆心在(0,0,0)，半径为10的圆
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(10, 0, 0), 0);
+
+// 退出草图
+Sketch.exitSketch();
+
+// ====== 2. 拉伸曲面 ======
+// 拉伸草图形成曲面（高度20mm）
+var extrudeSurfaceInfo = Surface.extrudeSurface('ExtrudedSurface', {
+  curveIds: [circleId],
+  height1: 20,
+  reverse: 0
+});
+
+// 获取曲面实体ID
+var surfaceEntityId = Query.getEntityIdByFeatureName('ExtrudedSurface');
+
+// 获取右视基准面实体ID
+var rightPlaneId = Query.getEntityIdByFeatureName('右视基准面');
+
+// ====== 3. 获取底面边线 ======
+// 获取曲面的边线元素（选择第一条边线）
+var edgeElements = Query.getElementIdsByElementType(surfaceEntityId, ElementType.Edge);
+var bottomEdge = edgeElements[0];
+
+// ====== 4. 曲面延展 ======
+// 沿底面边线进行曲面延展（长度10mm）
+var radiateSurfaceInfo = Surface.radiateSurface('ExtendedSurface', {
+  directionFaceId: rightPlaneId,
+  radiateLines: [bottomEdge],
+  length: 10,
+  reverse: 0
+});

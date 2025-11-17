@@ -1,0 +1,20 @@
+//反向切线延伸角度倒角
+//参数列表：
+//ChamferName：创建的倒角的名字
+//angle：倒角的角度大小，你可以理解为倾斜程度
+//distance：倒角的距离，表示倒角的上边缘到原来的距离，你可以理解为倒角的上尺寸,显然不能超过原本的模型的尺寸
+//elements：这是要进行倒角操作的元素的id集合,如果你不知道要进行倒角的元素id，你可以通过getElementIdsByElementType查询，比如如果你需要查询“长方体1”的边元素的id，
+//你可以首先var tmp = Query.getEntityIdByFeatureName('长方体1'));
+//然后var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Edge)，
+//如果是面元素就改为var tmp2 = Query.getElementIdsByElementType(tmp, ElementType.Face)
+//其中对于长方体，分别为从正对着前视基准面的视角看到的[后面，前面，下面，上面，右面，左面]
+//elementTypes：这是和elements里面的元素一一对应的element的类型，0表示边，1表示面
+//下面是示例代码，必须严格遵循示例代码的格式：
+//Solid.createChamferByAngle('${ChamferName}', {
+//    tangentPropagation: 1, //固定的
+//    angle: 30, 
+//    distance: 2, 
+//    elements: [3,1,2], 
+//    elementTypes: [1,1,0], 
+//    reverse: 1, //固定的
+//});

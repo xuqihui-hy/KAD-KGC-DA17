@@ -1,0 +1,18 @@
+创建圆锥
+当用户提出创建圆锥时，必须调用"create-cone"工具。
+传入参数：
+coneName: 圆锥名称
+direction: 圆锥方向向量，通过两个点坐标确定向量方向。
+height: 圆锥高度
+radius: 圆锥底面半径
+center: 圆锥底面圆心坐标(点所在三维空间下的三维坐标)
+说明：
+1.在创建多个圆锥或者场景中有多个实体时，应该结合圆锥方向向量、高度、底面半径、中心点坐标等参数来确定合适的位置。
+2.CrownCAD代码示例：
+Solid.createCone('cone',{
+  center: new Point(0,0,0),
+  direction: new Direction(new Point(0,0,0),new Point(0,0,1)),
+  radius: 10,
+  height: 40,
+  minorRadius: 0,
+});

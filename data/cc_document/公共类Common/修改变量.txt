@@ -1,0 +1,19 @@
+修改变量
+当用户提出修改变量要求时，必须调用"assign-variable"工具。
+传入参数：
+variableName：要创建的变量名称，字符串，不可重复，必须输入
+variableValue：要创建的变量的值，浮点数，需要修改时输入
+variableType：要创建的变量的类型，VariableType类型，需要修改时输入
+variableUnit：要创建的变量的单位，VariableUnit类型，需要修改时输入
+description：要创建的变量的描述信息，字符串，需要修改时输入
+说明：
+（1）variableType可输入的参数值有且仅有Length/Number/Angle三种，如果用户没有直接输入这三种参数值，你需要根据用户的要求描述输入其中一个合适的参数值。如果用户给出的大小写有误，你需要转换为对应的正确参数值，如用户给出length，你需要转换为Length输入。
+（2）variableUnit可输入的参数值有且仅有mm/cm/m/degree/radian/number六种，如果用户没有直接输入这六种参数值，你需要根据用户的要求描述输入其中一个合适的参数值。如果用户给出的大小写有误，你需要转换为对应的正确参数值，如用户给出Degree，你需要转换为degree输入。
+（3）variableValue, variableType, variableUnitnumber, description四个参数只在用户有修改需要时输入用户给出的参数值，没有修改需要则输入该变量原来的参数值。
+（4）CrownCAD正确代码示例：
+Common.createVariable("rod_length", {//变量名称必须输入
+variableValue: 666,//变量值进行修改
+variableType: VariableType.Length,
+variableUnit: VariableUnit.mm,//变量单位进行修改
+description: "机械臂长度",
+});

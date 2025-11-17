@@ -1,0 +1,11 @@
+组合曲线
+当用户提出组合曲线时，必须调用"create-composite-curve"功能。
+传入参数：
+compositeCurveName：组合曲线名称
+curveNames：要组合的曲线名称数组
+说明：组合曲线必须时几条相连接的曲线，分离的曲线使用后没有效果。
+CrownCAD完整示例代码，必须严格按照以下格式：
+Curve.createCompositeCurve('组合曲线', [
+  Query.getEntityIdByFeatureName("曲线1"),
+  Query.getEntityIdByFeatureName("曲线2")
+]);

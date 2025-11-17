@@ -1,0 +1,44 @@
+缝合曲面
+当用户提出缝合曲面要求时，必须调用 "knit-surface" 工具。
+传入参数：
+knitSurfaceName：特征的标识名，字符串类型
+surfaces：曲面的 Id，需为 entityId，数组类型
+说明：
+（1）surfaces 需为有效的曲面 entityId 数组，用于指定要缝合的曲面；controlGap 参数固定为 0
+（2）接口返回值：缝合曲面特征信息（KVObject），如 knitSurfaceInfo={'id': 8, 'name': ' 缝合曲面 ', 'entityId': 64, 'instanceId': ''}，对实体 ID 的访问方式是 knitSurfaceInfo ['entityId']
+（3）正确代码示例：
+// 1. 创建草图
+Sketch.createSketch('圆形草图', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 2. 创建圆形（圆心(0,0)，半径10mm）
+var circle1 = Sketch.createCircle(new Point(0, 0, 0), new Point(10, 0, 0), 0);
+
+// 3. 退出草图
+Sketch.exitSketch();
+
+// 4. 获取草图实体ID
+var sketchEntityId = Query.getEntityIdByFeatureName('圆形草图');
+
+// 5. 正向拉伸曲面（高度20mm）
+var extrudeSurfaceInfo1 = Surface.extrudeSurface('正向拉伸', {
+  curveIds: [circle1],
+  height1: 20,
+  reverse: 0
+});
+
+// 6. 反向拉伸曲面（高度20mm）
+var extrudeSurfaceInfo2 = Surface.extrudeSurface('反向拉伸', {
+  curveIds: [circle1],
+  height1: 20,
+  reverse: 1
+});
+
+// 7. 获取两个拉伸曲面的实体ID
+var extrudeEntityId1 = Query.getEntityIdByFeatureName('正向拉伸');
+var extrudeEntityId2 = Query.getEntityIdByFeatureName('反向拉伸');
+
+// 8. 缝合曲面
+var knitSurfaceInfo = Surface.knitSurface('缝合曲面', {
+  surfaces: [extrudeEntityId1, extrudeEntityId2],
+  controlGap: 0
+});

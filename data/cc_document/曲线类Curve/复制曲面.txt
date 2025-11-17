@@ -1,0 +1,37 @@
+复制曲面
+当用户提出复制曲面要求时，必须调用 "copy-surface" 工具。
+传入参数：
+featureName：特征的标识名，编辑状态时调用，字符串类型
+surfaceIds：曲面元素 Id（非 EnityId）整型数组，数组类型
+instanceIds：面所在实例 id 字符串数组，数组类型
+说明：
+（1）surfaceIds 为曲面元素的具体 Id（非 entityId），instanceIds 与 surfaceIds 对应，为各曲面所在实例的 id
+（2）接口返回值：复制曲面特征信息（KVObject），如 copySurfaceInfo={'id': 10, 'name': ' 复制曲面 ', 'entityId': 66, 'instanceId': ''}，对实体 ID 的访问方式是 copySurfaceInfo ['entityId']
+（3）正确代码示例：
+// 创建草图
+Sketch.createSketch('CircleSketch', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 绘制圆 (圆心(0,0,0)，圆上点(10,0,0))
+var circleId = Sketch.createCircle(new Point(0, 0, 0), new Point(10, 0, 0), 0);
+
+// 退出草图
+Sketch.exitSketch();
+
+// 拉伸曲面 (高度20mm)
+var extrudeSurfaceInfo = Surface.extrudeSurface('ExtrudedSurface', {
+  curveIds: [circleId],
+  height1: 20,
+  reverse: 0
+});
+
+// 获取曲面实体ID
+var surfaceEntityId = Query.getEntityIdByFeatureName('ExtrudedSurface');
+
+// 获取曲面上的面元素
+var faceElements = Query.getElementIdsByElementType(surfaceEntityId, ElementType.Face);
+
+// 复制曲面
+var copySurfaceInfo = Surface.copySurface('CopiedSurface', {
+  surfaceIds: faceElements,
+  instanceIds: ['']
+});

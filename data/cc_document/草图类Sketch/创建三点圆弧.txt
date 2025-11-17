@@ -1,0 +1,19 @@
+创建三点圆弧：
+当用户提出根据三点绘制圆弧要求时，必须调用 "create-sketch-arc-by-three-point" 工具。
+传入参数：
+startPnt：圆弧起点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+endPnt：圆弧终点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+thirdPnt：圆弧上一点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+elementVariableName：用于接收接口返回值的变量名称，字符串类型
+说明：
+（1）startPnt、endPnt 和 thirdPnt 必须为草图平面的局部二维坐标，z 轴值必须为 0
+（2）圆弧的绘制必须在草图中进行
+（3）绘制圆弧的三点不能重合
+（4）elementVariableName 用于存储新创建圆弧的 elementId 标识，便于后续引用
+（5）正确代码示例：
+// 创建草图
+Sketch.createSketch('MySketch', Query.getFeatureIdByFeatureName('前视基准面'));
+// 绘制圆弧 - 通过三点
+var arc = Sketch.createArcByThreePoint(new Point(20, 0, 0), new Point(30, 10, 0), new Point(25, 5, 0), 0);
+// 退出草图
+Sketch.exitSketch();

@@ -1,0 +1,19 @@
+创建长方体
+当用户提出创建长方体时，必须调用"create-box"工具。
+传入参数：
+boxname: 长方体名称
+positionPoint: 长方体下底面中心坐标
+length: 长方体的长
+width: 长方体的宽
+height: 长方体的高
+说明：
+1.长方体创建的位置是以下底面中心为参考，所以在创建多个长方体时应该结合下底面中心点坐标、长、宽、高等参数来确定位置。
+2.CrownCAD代码示例：
+Solid.createBox('Box',{
+positionType:0,
+positionPoint:new Point(0,0,0),//下底面中心坐标
+length:10,//长
+width:20,//宽
+height:30,//高
+});
+//Box为长方体名称

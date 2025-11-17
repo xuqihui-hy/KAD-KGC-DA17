@@ -1,0 +1,941 @@
+{
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\overview_1.md": [
+        [
+            "Prometheus",
+            "Is Built By",
+            "Soundcloud"
+        ],
+        [
+            "Soundcloud",
+            "Built",
+            "Prometheus"
+        ],
+        [
+            "Soundcloud",
+            "Developed",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Collects",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Stores",
+            "Metric"
+        ],
+        [
+            "Metric",
+            "Has",
+            "Label"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "Label"
+        ],
+        [
+            "Prometheus",
+            "Is Implemented In",
+            "Go"
+        ],
+        [
+            "Metric",
+            "Is Associated With",
+            "Label"
+        ],
+        [
+            "Prometheus",
+            "Collects",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Pulls",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Stores",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "PromQL"
+        ],
+        [
+            "Prometheus",
+            "Has",
+            "PromQL"
+        ],
+        [
+            "PromQL",
+            "Queries",
+            "Metric"
+        ],
+        [
+            "PromQL",
+            "Targets",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Monitors",
+            "Haproxy"
+        ],
+        [
+            "Prometheus",
+            "Monitors",
+            "Statsd"
+        ],
+        [
+            "Prometheus",
+            "Monitors",
+            "Graphite"
+        ],
+        [
+            "Prometheus",
+            "Collects",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Is written in",
+            "Go"
+        ],
+        [
+            "Prometheus",
+            "Supports",
+            "Job"
+        ],
+        [
+            "Prometheus",
+            "Has",
+            "Alertmanager"
+        ],
+        [
+            "Prometheus",
+            "Stores",
+            "Metric"
+        ],
+        [
+            "Haproxy",
+            "Produces",
+            "Metric"
+        ],
+        [
+            "Statsd",
+            "Produces",
+            "Metric"
+        ],
+        [
+            "Graphite",
+            "Produces",
+            "Metric"
+        ],
+        [
+            "Job",
+            "Produces",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Scrapes",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Stores",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Records",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Runs Rules",
+            "Metric"
+        ],
+        [
+            "Grafana",
+            "Visualizes",
+            "Metric"
+        ],
+        [
+            "Job",
+            "Provides",
+            "Metric"
+        ],
+        [
+            "Prometheus",
+            "Monitors",
+            "Job"
+        ],
+        [
+            "Prometheus",
+            "Aggregates",
+            "Metric"
+        ],
+        [
+            "Go",
+            "Replaces",
+            "Prometheus"
+        ],
+        [
+            "Go",
+            "Is Alternative To",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Is Replaced By",
+            "Go"
+        ],
+        [
+            "Go",
+            "Is Preferred Over",
+            "Prometheus"
+        ],
+        [
+            "Go",
+            "Is Better Than",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Has Alternative",
+            "Go"
+        ],
+        [
+            "Go",
+            "Serves As Alternative",
+            "Prometheus"
+        ],
+        [
+            "Go",
+            "Is Used Instead Of",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Requires Alternative",
+            "Go"
+        ]
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\glossary_1.md": [
+        [
+            "Prometheus",
+            "Generates",
+            "Alert"
+        ],
+        [
+            "Alert",
+            "Is sent to",
+            "Alertmanager"
+        ],
+        [
+            "Alertmanager",
+            "Takes in",
+            "Alert"
+        ],
+        [
+            "Alertmanager",
+            "Aggregates",
+            "Alert"
+        ],
+        [
+            "Alertmanager",
+            "De-duplicates",
+            "Alert"
+        ],
+        [
+            "Alertmanager",
+            "Applies",
+            "Silence"
+        ],
+        [
+            "Alertmanager",
+            "Sends",
+            "Notification"
+        ],
+        [
+            "Bridge",
+            "Takes",
+            "Sample"
+        ],
+        [
+            "Bridge",
+            "Takes from",
+            "Client Library"
+        ],
+        [
+            "Client Library",
+            "Exposes to",
+            "Prometheus"
+        ],
+        [
+            "Client Library",
+            "Enables",
+            "Direct Instrumentation"
+        ],
+        [
+            "Collector",
+            "Is part of",
+            "Exporter"
+        ],
+        [
+            "Collector",
+            "Is part of",
+            "Direct Instrumentation"
+        ],
+        [
+            "Collector",
+            "Pulls",
+            "Sample"
+        ],
+        [
+            "Alert",
+            "Is outcome of",
+            "Prometheus"
+        ],
+        [
+            "Collector",
+            "Represents",
+            "Sample"
+        ],
+        [
+            "Client Library",
+            "Enables",
+            "Collector"
+        ],
+        [
+            "Direct Instrumentation",
+            "Uses",
+            "Client Library"
+        ],
+        [
+            "Target",
+            "Has",
+            "Endpoint"
+        ],
+        [
+            "Instance",
+            "Identifies",
+            "Target"
+        ],
+        [
+            "Job",
+            "Consists Of",
+            "Target"
+        ],
+        [
+            "Notification",
+            "Consists Of",
+            "Alert"
+        ],
+        [
+            "Alertmanager",
+            "Sends",
+            "Notification"
+        ],
+        [
+            "Promdash",
+            "Is A Dashboard For",
+            "Prometheus"
+        ],
+        [
+            "Exporter",
+            "Exposes",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Scrapes",
+            "Endpoint"
+        ],
+        [
+            "Exporter",
+            "Converts To",
+            "Prometheus"
+        ],
+        [
+            "Job",
+            "Has",
+            "Target"
+        ],
+        [
+            "Alert",
+            "Is Part Of",
+            "Notification"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "Exporter"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "Promql"
+        ],
+        [
+            "Prometheus",
+            "Scrapes",
+            "Pushgateway"
+        ],
+        [
+            "Job",
+            "Pushes To",
+            "Pushgateway"
+        ],
+        [
+            "Recording Rule",
+            "Generates",
+            "Time Series"
+        ],
+        [
+            "Remote Read",
+            "Reads",
+            "Time Series"
+        ],
+        [
+            "Prometheus",
+            "Has",
+            "Remote Read"
+        ],
+        [
+            "Prometheus",
+            "Connects To",
+            "Remote Read Endpoint"
+        ],
+        [
+            "Remote Read Adapter",
+            "Supports",
+            "Remote Read"
+        ],
+        [
+            "Prometheus",
+            "Has",
+            "Remote Write"
+        ],
+        [
+            "Remote Write",
+            "Sends",
+            "Sample"
+        ],
+        [
+            "Remote Write Adapter",
+            "Supports",
+            "Remote Write"
+        ],
+        [
+            "Remote Read Endpoint",
+            "Is A",
+            "Endpoint"
+        ],
+        [
+            "Sample",
+            "Is Part Of",
+            "Time Series"
+        ],
+        [
+            "Recording Rule",
+            "Precomputes",
+            "Time Series"
+        ],
+        [
+            "Remote Read",
+            "Uses",
+            "Remote Read Endpoint"
+        ],
+        [
+            "Prometheus",
+            "Has",
+            "Recording Rule"
+        ],
+        [
+            "Prometheus",
+            "Ingests",
+            "Sample"
+        ],
+        [
+            "Remote Read",
+            "Is A Feature Of",
+            "Prometheus"
+        ],
+        [
+            "Remote Write",
+            "Is A Feature Of",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Stores",
+            "Time Series"
+        ],
+        [
+            "Time Series",
+            "Contains",
+            "Sample"
+        ],
+        [
+            "Sample",
+            "Is Part Of",
+            "Time Series"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "Target"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "Remote Write Endpoint"
+        ],
+        [
+            "Prometheus",
+            "Uses",
+            "Remote Write Adapter"
+        ],
+        [
+            "Remote Write",
+            "Involves",
+            "Sample"
+        ],
+        [
+            "Remote Write",
+            "Uses",
+            "Remote Write Endpoint"
+        ],
+        [
+            "Remote Write",
+            "Is Processed By",
+            "Remote Write Adapter"
+        ],
+        [
+            "Remote Write Adapter",
+            "Converts",
+            "Sample"
+        ],
+        [
+            "Alertmanager",
+            "Manages",
+            "Silence"
+        ],
+        [
+            "Silence",
+            "Prevents",
+            "Alert"
+        ],
+        [
+            "Alert",
+            "Is Excluded From",
+            "Notification"
+        ],
+        [
+            "Remote Write Endpoint",
+            "Is A",
+            "Endpoint"
+        ],
+        [
+            "Target",
+            "Is Defined By",
+            "Prometheus"
+        ],
+        [
+            "Remote Write Endpoint",
+            "Is Used For",
+            "Remote Write"
+        ],
+        [
+            "Alert",
+            "Is Handled By",
+            "Alertmanager"
+        ],
+        [
+            "Silence",
+            "Is In",
+            "Alertmanager"
+        ],
+        [
+            "Prometheus",
+            "Performs",
+            "Remote Write"
+        ],
+        [
+            "Sample",
+            "Is Converted By",
+            "Remote Write Adapter"
+        ]
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\first_steps_1.md": [
+        [
+            "Prometheus",
+            "Comprises",
+            "Prometheus Server"
+        ],
+        [
+            "Prometheus Server",
+            "Scrapes",
+            "Localhost:9090"
+        ],
+        [
+            "Prometheus Server",
+            "Monitors",
+            "Localhost:9090"
+        ],
+        [
+            "Prometheus Server",
+            "Has Target",
+            "Localhost:9090"
+        ],
+        [
+            "Prometheus Server",
+            "Is Part Of",
+            "Prometheus"
+        ],
+        [
+            "Prometheus",
+            "Scrapes",
+            "Prometheus Server"
+        ],
+        [
+            "Prometheus",
+            "Monitors",
+            "Prometheus Server"
+        ],
+        [
+            "Prometheus",
+            "Has target",
+            "Prometheus Server"
+        ],
+        [
+            "Prometheus Server",
+            "Exposes",
+            "Prometheus"
+        ],
+        [
+            "Prometheus Server",
+            "Scrapes",
+            "Prometheus Server"
+        ],
+        [
+            "Prometheus Server",
+            "Monitors",
+            "Prometheus Server"
+        ],
+        [
+            "Promhttp Metric Handler Requests Total",
+            "is metric of",
+            "Prometheus"
+        ],
+        [
+            "Promhttp Metric Handler Requests Total",
+            "has parameter",
+            "Code"
+        ],
+        [
+            "Graphing Interface",
+            "is part of",
+            "Prometheus"
+        ],
+        [
+            "Graphing Interface",
+            "uses",
+            "Promhttp Metric Handler Requests Total"
+        ],
+        [
+            "Prometheus",
+            "collects",
+            "Promhttp Metric Handler Requests Total"
+        ],
+        [
+            "Prometheus",
+            "uses",
+            "Node Exporter"
+        ],
+        [
+            "Prometheus",
+            "monitors",
+            "Node Exporter"
+        ],
+        [
+            "Node Exporter",
+            "is used by",
+            "Prometheus"
+        ],
+        [
+            "Code",
+            "is parameter of",
+            "Promhttp Metric Handler Requests Total"
+        ],
+        [
+            "Prometheus",
+            "Has",
+            "Expression Browser"
+        ],
+        [
+            "Prometheus",
+            "Provides",
+            "Expression Browser"
+        ],
+        [
+            "Prometheus",
+            "Includes",
+            "Expression Browser"
+        ],
+        [
+            "Expression Browser",
+            "Is part of",
+            "Prometheus"
+        ],
+        [
+            "Expression Browser",
+            "Is a component of",
+            "Prometheus"
+        ],
+        [
+            "Expression Browser",
+            "Is provided by",
+            "Prometheus"
+        ],
+        [
+            "Expression Browser",
+            "Is included in",
+            "Prometheus"
+        ]
+    ],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\introduction\\design-doc_1.md": [],
+    "C:\\Users\\admin\\Downloads\\KAD-KGC-DA17\\data\\prometheus_documents\\concepts\\jobs_instances_1.md": [
+        [
+            "Api-server",
+            "is a",
+            "Job"
+        ],
+        [
+            "Job",
+            "is collection of",
+            "Instance"
+        ],
+        [
+            "Instance",
+            "is part of",
+            "Job"
+        ],
+        [
+            "Api-server",
+            "has",
+            "Instance"
+        ],
+        [
+            "Instance",
+            "belongs to",
+            "Api-server"
+        ],
+        [
+            "Job",
+            "contains",
+            "Instance"
+        ],
+        [
+            "Up",
+            "LabeledWith",
+            "Job"
+        ],
+        [
+            "Up",
+            "LabeledWith",
+            "Instance"
+        ],
+        [
+            "Scrape_duration_seconds",
+            "LabeledWith",
+            "Job"
+        ],
+        [
+            "Scrape_duration_seconds",
+            "LabeledWith",
+            "Instance"
+        ],
+        [
+            "Scrape_samples_post_metric_relabeling",
+            "LabeledWith",
+            "Job"
+        ],
+        [
+            "Scrape_samples_post_metric_relabeling",
+            "LabeledWith",
+            "Instance"
+        ],
+        [
+            "Scrape_samples_scraped",
+            "LabeledWith",
+            "Job"
+        ],
+        [
+            "Scrape_samples_scraped",
+            "LabeledWith",
+            "Instance"
+        ],
+        [
+            "Scrape_series_added",
+            "LabeledWith",
+            "Job"
+        ],
+        [
+            "Scrape_series_added",
+            "LabeledWith",
+            "Instance"
+        ],
+        [
+            "Up",
+            "Stores",
+            "Sample"
+        ],
+        [
+            "Scrape_duration_seconds",
+            "Stores",
+            "Sample"
+        ],
+        [
+            "Scrape_samples_post_metric_relabeling",
+            "Stores",
+            "Sample"
+        ],
+        [
+            "Scrape_samples_scraped",
+            "Stores",
+            "Sample"
+        ],
+        [
+            "Scrape_series_added",
+            "Stores",
+            "Sample"
+        ],
+        [
+            "Scrape_config",
+            "Contains",
+            "Honor_labels"
+        ],
+        [
+            "Scrape_config",
+            "Uses",
+            "Honor_labels"
+        ],
+        [
+            "Scrape_config",
+            "DependsOn",
+            "Honor_labels"
+        ],
+        [
+            "Honor_labels",
+            "Affects",
+            "Scrape_config"
+        ],
+        [
+            "Honor_labels",
+            "Influences",
+            "Scrape_config"
+        ],
+        [
+            "Scrape_samples_post_metric_relabeling",
+            "DerivedFrom",
+            "Scrape_samples_scraped"
+        ],
+        [
+            "Scrape_config",
+            "Defines",
+            "Job"
+        ],
+        [
+            "Scrape_config",
+            "Defines",
+            "Instance"
+        ],
+        [
+            "Scrape_config",
+            "Scrapes",
+            "Instance"
+        ],
+        [
+            "Up",
+            "Monitors",
+            "Instance"
+        ],
+        [
+            "Extra-scrape-metrics",
+            "Provides",
+            "Scrape_timeout_seconds"
+        ],
+        [
+            "Extra-scrape-metrics",
+            "Provides",
+            "Scrape_sample_limit"
+        ],
+        [
+            "Extra-scrape-metrics",
+            "Provides",
+            "Scrape_body_size_bytes"
+        ],
+        [
+            "Scrape_timeout_seconds",
+            "ConfiguredFor",
+            "Job"
+        ],
+        [
+            "Scrape_timeout_seconds",
+            "ConfiguredFor",
+            "Instance"
+        ],
+        [
+            "Scrape_sample_limit",
+            "ConfiguredFor",
+            "Job"
+        ],
+        [
+            "Scrape_sample_limit",
+            "ConfiguredFor",
+            "Instance"
+        ],
+        [
+            "Scrape_body_size_bytes",
+            "ConfiguredFor",
+            "Job"
+        ],
+        [
+            "Scrape_body_size_bytes",
+            "ConfiguredFor",
+            "Instance"
+        ],
+        [
+            "Scrape_sample_limit",
+            "Limits",
+            "Sample"
+        ],
+        [
+            "Scrape_body_size_bytes",
+            "Measures",
+            "Sample"
+        ],
+        [
+            "Sample",
+            "LimitedBy",
+            "Scrape_sample_limit"
+        ],
+        [
+            "Sample",
+            "MeasuredBy",
+            "Scrape_body_size_bytes"
+        ],
+        [
+            "Instance",
+            "BelongsTo",
+            "Job"
+        ]
+    ]
+}

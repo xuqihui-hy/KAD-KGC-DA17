@@ -1,0 +1,31 @@
+旋转凸台
+当用户提出旋转凸台时，必须调用"revolve-sketch"工具。
+传入参数：
+solidName: 旋转凸台后的实体名称
+sketchName: 要旋转的草图名称
+axis: 要旋转的轴，通过两个点坐标确定方向，第一个点是起始点(是所在三维空间下的三维点坐标)，第二个点是终止点(是所在三维空间下的三维点坐标)，这两个点形成的向量，必须平行于要拉伸草图所在平面的法向。注意旋转轴必须在草图的外部或者边缘上，否则会无法旋转成实体。
+angle: 要旋转的角度
+说明：
+1.在旋转凸台（草图）时，应该选择正确的旋转轴作为参数，否则会无法旋转成实体。
+2.CrownCAD代码示例：
+Sketch.createSketch('sketchIndex', 8); 
+Sketch.createRectangle(new Point(0,0,0), new Point (10,10,0));
+Sketch.exitSketch();
+Solid.revolve('revolve',{
+  sketch: Query.getEntityIdByFeatureName('sketchIndex'),
+  axis: new Axis(new Point(0,0,0),new Point(0,1,0)),
+  reverse: 0,
+  revolveType1: 0,
+  angle1: 270,
+  toSurface1: 0,
+  toSurface1InsId: '',
+  revolveType2: -1,
+  angle2: 0,
+  toSurface2: 0,
+  toSurface2InsId: '',
+  thicknessType: -2,
+  thickness1: 0,
+  thickness2: 0,
+  mergeType: 0,
+  mergeSolids: [],
+});

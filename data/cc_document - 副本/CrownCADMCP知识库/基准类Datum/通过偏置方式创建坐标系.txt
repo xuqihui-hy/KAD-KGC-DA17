@@ -1,0 +1,25 @@
+通过偏置方式创建坐标系：
+当用户提出通过偏置方式创建坐标系时，必须调用“createCoordinateSystemByOffset”工具。
+传入参数：
+arsId：参考坐标系特征ID
+type：偏置方式,应为7或8
+xRotateAngle：x旋转角度
+yRotateAngle：y旋转角度
+zRotateAngle：z旋转角度
+xOffsetDistance：x偏置距离
+yOffsetDistance：y偏置距离
+zOffsetDistance：z偏置距离
+说明：
+1.type为7时，表示先移动再旋转，type为8时，表示先旋转再移动
+2.偏置操作会在现有坐标系基础上进行旋转和平移变换
+3.CrownCAD代码示例：
+Datum.createCoordinateSystemByOffset('coordinateSystem', {
+    arsId: 123,// 参考坐标系ID
+    type: 7,
+    xRotateAngle: 30,
+    yRotateAngle: 0,
+    zRotateAngle: 0,
+    xOffsetDistance: 10,
+    yOffsetDistance: 5,
+    zOffsetDistance: 0,
+});

@@ -1,0 +1,18 @@
+检查碰撞
+当用户提出打检查碰撞时，必须调用"check-collision"工具。
+传入参数：
+name01：被检查的其中一个物体的名称。
+name02：被检查的其中另一个物体的名称。
+distance：容差值。
+说明：
+（1）返回1表示碰撞，0表示未碰撞。
+（2）容差值的作用是最小判定为碰撞的距离，如设置为1，则表明物体之间的距离小于1表示它们碰撞。
+（3）完整示例代码，必须严格按照以下格式：
+var name01 = name01;
+var name02 = name02;
+var distance = distance; 
+
+var id01 = Query.getFeatureIdByFeatureName('name01');
+var id02 = Query.getFeatureIdByFeatureName('name02');
+
+print(Evaluate.checkCollision([id01, id02], distance));

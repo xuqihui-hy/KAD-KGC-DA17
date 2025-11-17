@@ -1,0 +1,12 @@
+//通过平面的距离偏移创建基准面
+//传入参数：
+//datumPlane：创建的基准面的名字
+//planeId：需要进行偏移的曲面的id
+//paralDis：进行偏移的距离
+//CrownCAD代码示例，必须严格按照以下格式：
+//Datum.createPlaneByDistance('myPlane',{
+//planeId: 886,
+//invertNormal: 0,
+//paralDis: 20,
+//reverse: 0,
+//});

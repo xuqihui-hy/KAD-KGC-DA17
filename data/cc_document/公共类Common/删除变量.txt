@@ -1,0 +1,8 @@
+删除变量
+当用户提出删除变量要求时，必须调用"delete-variable"工具。
+传入参数：
+variableName：要创建的变量名称，字符串，不可重复，必须输入
+说明：
+（1）variableName是需要进行删除的变量名称，必须输入正确的变量名称。如果用户没有指明变量名称，你需要通过用户的描述确定需要删除的变量名称。
+（2）CrownCAD正确代码示例：
+Common.deleteVariable("rod_length");//需要删除的变量名称

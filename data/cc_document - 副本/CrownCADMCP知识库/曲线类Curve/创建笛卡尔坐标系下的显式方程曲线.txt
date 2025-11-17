@@ -1,0 +1,21 @@
+创建笛卡尔坐标系下的显式方程曲线：
+传入参数：
+equation：形如'x^2+3'的方程，自变量为x且必须出现，因变量为y，如果要表示y=1可以写成'1+x-x
+startValue：x的起始值
+endValue：x的终止值
+说明：
+（1）方程曲线需在草图上进行创建
+（2）正确代码示例：
+server.tool(
+  "create-explicit-equation-curve-in-cartesian-coordinate",
+  "Crown Scripts脚本命令：在草图上创建笛卡尔坐标系下的显示方程曲线",
+  {
+    equation: z.string().describe("形如'x^2+3'的方程，自变量为x且必须出现，因变量为y，如果要表示y=1可以写成'1+x-x'"),
+    startValue: z.number().describe("x的起始值"),
+    endValue: z.number().describe("x的终止值"),
+  }
+  , async({ equation, startValue, endValue }) => {
+    const equationCurve = await createExplicitEquationCurveInCartesianCoordinate(equation, startValue, endValue);
+    return equationCurve;
+  }
+)

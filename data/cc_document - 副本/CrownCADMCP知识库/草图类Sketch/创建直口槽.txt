@@ -1,0 +1,21 @@
+创建直口槽
+当用户提出创建直口槽要求时，必须调用 "create-sketch-straight-slot" 工具。
+传入参数：
+startPnt：槽的起点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+endPnt：槽的终点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+radiusPnt：槽的半径点坐标，点类型，点所在草图平面的局部二维坐标，z 轴必须为 0
+说明：
+（1）startPnt、endPnt、radiusPnt 均需为草图平面的局部二维坐标，且 z 轴值必须为 0
+（2）该接口无返回值
+（3）三点不可以重合
+（4）正确代码示例：
+// 1. 创建草图（在前视基准面上）
+Sketch.createSketch('mySketch', Query.getEntityIdByFeatureName('前视基准面'));
+
+// 2. 创建直口槽
+// 参数说明：起点(0,0,0)，终点(50,0,0)，半径点(25,10,0)
+// 注意：所有点坐标z值必须为0[1]
+Sketch.createStraightSlot(new Point(0, 0, 0), new Point(50, 0, 0), new Point(25, 10, 0));
+
+// 3. 退出草图（必须执行此操作才能完成草图创建）[2]
+Sketch.exitSketch();

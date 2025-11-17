@@ -1,0 +1,17 @@
+偏移面：
+当用户提出偏移面时，必须调用“offsetFaces”工具。
+传入参数：
+featureName：特征的标识名，编辑状态时调用
+offsetFaceIds：要偏移的面ID数组,可以选取多个面
+distance：偏移距离
+reverse：是否反向
+说明：
+1.偏移面会在现有面基础上进行平移变换，该操作会生成一个新的特征(feature)，但不会创建新实体，而是修改现有实体的几何形状
+2.可同时偏移多个面，但必须属于同一个实体
+3.distance为正时，表示向外偏移，distance为负时，表示向内偏移
+4.CrownCAD代码示例：
+Solid.offsetFaces('偏移面特征', {
+    offsetFaceIds: [1, 2, 3],
+    distance: 10,
+    reverse: 0,
+});
